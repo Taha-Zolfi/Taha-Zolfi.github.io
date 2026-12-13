@@ -11,7 +11,7 @@ import { getAllPosts } from "@/lib/blog/posts";
 export default function sitemap(): MetadataRoute.Sitemap {
   return ["", "/en"].flatMap(prefix => {
     const posts = getAllPosts(prefix === "");
-    const lastModified = posts[0]?.updated;
+    const lastModified = posts.map(post => post.updated).sort().at(-1);
     return [
       { url: absoluteUrl(prefix + "/"), lastModified, priority: 1 },
       { url: absoluteUrl(prefix + "/blog/"), lastModified, priority: 0.9 },

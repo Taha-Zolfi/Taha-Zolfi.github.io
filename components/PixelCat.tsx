@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /* ============================================================
-   PixelCat — a site-wide roaming mascot.
+   PixelCat — a roaming mascot on the home page.
 
    Ported from kitty.html and turned loose on the real DOM:
    it wanders the viewport, hops onto cards / buttons / headings
@@ -90,7 +90,7 @@ export default function PixelCat({ fa }: { fa: boolean }) {
     /* ---------- sizing ---------- */
     let scale = 6, cvW = 0, cvH = 0;
     function measure() {
-      scale = window.innerWidth < 640 ? 4.5 : 6;
+      scale = window.innerWidth < 640 ? 2.5 : 4;
       cvW = CELL_W * scale;
       cvH = CELL_H * scale;
       cv.style.width = `${cvW}px`;
@@ -161,7 +161,7 @@ export default function PixelCat({ fa }: { fa: boolean }) {
     function pickPerch() {
       const cands: { el: Element; r: DOMRect; d: number }[] = [];
       document.querySelectorAll(PERCH_SEL).forEach((el) => {
-        if (el.closest(".pixel-cat-layer")) return;
+        if (el.closest(".pixel-cat-layer, .journal-preview")) return;
         if (el.getAttribute("data-cat-perch") === "off") return;
         const r = el.getBoundingClientRect();
         if (r.width < 72 || r.width > 720) return;

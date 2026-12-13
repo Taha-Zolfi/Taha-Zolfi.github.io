@@ -1,6 +1,5 @@
 type Project = {
   id: string;
-  number: string;
   Artwork: () => React.JSX.Element;
   title: string;
   url: string | null;
@@ -15,13 +14,40 @@ type Project = {
 function projects(fa: boolean): Project[] {
   return [
     {
+      id: "maya",
+      Artwork: MayaArtwork,
+      title: fa ? "مایا" : "Maya",
+      url: null,
+      category: fa ? "فروشگاه اشتراک هوش مصنوعی" : "AI subscriptions",
+      description: fa
+        ? "مایا فروشگاه اشتراک ابزارهای هوش مصنوعیه. من روی ورود، راهنمای شروع و جزئیات صفحهٔ چت کار کردم، حتی روی اینکه پیام‌ها چطور ظاهر بشن."
+        : "Maya brings AI subscriptions into a Persian storefront. I worked on the sign-in flow, onboarding and the way messages move in the chat interface.",
+      tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+      outcome: fa ? "رابط چت" : "Chat interface",
+      outcomeLabel: fa ? "طراحی تعامل و حرکت پیام‌ها" : "Interaction and motion",
+      status: fa ? "فرانت‌اند" : "Frontend",
+    },
+    {
+      id: "tehroon-wood",
+      Artwork: WoodArtwork,
+      title: fa ? "طهروون وود" : "Tehroon Wood",
+      url: null,
+      category: fa ? "فروشگاه محصولات چوبی" : "Woodcraft commerce",
+      description: fa
+        ? "برای فروشگاه محصولات چوبی طهروون وود روی بک‌اند کار کردم. از ساخت حساب مشتری گرفته تا ذخیرهٔ سبد خرید و ثبت سفارش."
+        : "Tehroon Wood is a woodworking shop. My focus was the commerce foundation, from customer accounts and shopping carts to order management.",
+      tags: ["Next.js", "Prisma", "PostgreSQL"],
+      outcome: fa ? "زیرساخت فروشگاه" : "Store infrastructure",
+      outcomeLabel: fa ? "از سبد خرید تا سفارش" : "Cart and orders",
+      status: fa ? "بک‌اند" : "Backend",
+    },
+    {
       id: "funtec",
-      number: "01",
       Artwork: SearchArtwork,
       title: "funtec.ir",
       url: "https://funtec.ir",
       category: fa ? "وب‌سایت شرکتی" : "Corporate platform",
-      description: fa ? "وب‌سایت شرکت فانتک را از صفر ساختم و با بهبود سئوی فنی، آن را به صفحهٔ اول نتایج جست‌وجو رساندم." : "I built Funtec’s corporate website from scratch and worked on technical SEO to bring it onto the first page of search results.",
+      description: fa ? "سایت فانتک رو از صفر ساختم. بعد سراغ سئوی فنی رفتم تا سایت به صفحهٔ اول نتایج گوگل برسه." : "I built Funtec’s corporate website from scratch and worked on technical SEO to bring it onto the first page of search results.",
       tags: ["Next.js", "PostgreSQL", "SEO"],
       outcome: fa ? "صفحهٔ اول" : "First page",
       outcomeLabel: fa ? "نتایج جست‌وجو" : "search visibility",
@@ -29,12 +55,11 @@ function projects(fa: boolean): Project[] {
     },
     {
       id: "alishine",
-      number: "02",
       Artwork: CoffeeArtwork,
       title: "alishine.ir",
       url: "https://alishine.ir",
       category: fa ? "فروشگاه اینترنتی" : "E-commerce platform",
-      description: fa ? "برای یک برند ایرانی قهوه فروشگاهی ساختم تا مشتری‌ها از جست‌وجو در وب تا انتخاب قهوهٔ دلخواهشان مسیر ساده‌تری داشته باشند." : "A storefront for an Iranian coffee brand. I made it easier to find the right coffee, from a web search to the shop.",
+      description: fa ? "برای علی‌شاین فروشگاه قهوه ساختم. تمرکزم روی این بود که مشتری از همون جست‌وجوی گوگل راحت‌تر به قهوه‌ای که می‌خواد برسه." : "A storefront for an Iranian coffee brand. I made it easier to find the right coffee, from a web search to the shop.",
       tags: ["Next.js", "PostgreSQL", "SEO"],
       outcome: fa ? "بیش از ۲۰۰ هزار" : "200K+",
       outcomeLabel: fa ? "مخاطب در شبکه‌های اجتماعی" : "social audience",
@@ -42,25 +67,23 @@ function projects(fa: boolean): Project[] {
     },
     {
       id: "bam",
-      number: "03",
       Artwork: CafeArtwork,
-      title: "Bam. Cafe",
+      title: fa ? "کافه بام" : "Bam. Cafe",
       url: null,
       category: fa ? "سامانهٔ مدیریت کافه" : "Cafe management system",
-      description: fa ? "سفارش‌ها از تبلت صندوق مستقیم به آشپزخانه می‌رسند. مدیران هم در داشبوردی جداگانه عملکرد روزانهٔ کافه را می‌بینند." : "Orders go from the counter tablet straight to the kitchen. A separate dashboard gives managers a view of the café’s daily operations.",
+      description: fa ? "صندوق‌دار سفارش رو روی تبلت ثبت می‌کنه و همون لحظه روی نمایشگر آشپزخونه ظاهر می‌شه. مدیر کافه هم از یک پنل جدا می‌تونه کارهای روز رو دنبال کنه." : "Orders go from the counter tablet straight to the kitchen. A separate dashboard gives managers a view of the café’s daily operations.",
       tags: ["Next.js", "WebSocket", "SQLite"],
-      outcome: fa ? "آنلاین و لحظه‌ای" : "Real-time",
+      outcome: fa ? "ثبت آنی سفارش" : "Real-time",
       outcomeLabel: fa ? "از صندوق تا آشپزخانه" : "order flow",
       status: fa ? "در حال استفاده" : "Operating system",
     },
     {
       id: "charkhonak",
-      number: "04",
       Artwork: StudioArtwork,
-      title: "Charkhonak Studio",
+      title: fa ? "استودیو چرخونک" : "Charkhonak Studio",
       url: null,
       category: fa ? "ابزار طراحی" : "Creative tooling",
-      description: fa ? "یک ویرایشگر بصری طراحی کردم و ساختم تا کاربران بتوانند گردونه‌های شانس تعاملی را شخصی‌سازی و مدیریت کنند." : "I designed and built a visual editor where people can customize and manage interactive spin wheels.",
+      description: fa ? "با چرخونک می‌تونی گردونهٔ شانس خودت رو بسازی و ظاهرش رو همون‌جا تغییر بدی. طراحی و برنامه‌نویسی ویرایشگرش با من بود." : "I designed and built a visual editor where people can customize and manage interactive spin wheels.",
       tags: ["Next.js", "PostgreSQL"],
       outcome: fa ? "از ایده تا اجرا" : "End-to-end",
       outcomeLabel: fa ? "طراحی و توسعهٔ محصول" : "product creation",
@@ -69,7 +92,15 @@ function projects(fa: boolean): Project[] {
   ];
 }
 
-// Illustrations describe the products. All four are static server-rendered SVGs.
+// Original editorial covers for the two private projects.
+function MayaArtwork() {
+  return <img loading="lazy" src="/projects/maya.webp" width="960" height="640" alt="" />;
+}
+
+function WoodArtwork() {
+  return <img loading="lazy" src="/projects/tehroon-wood.webp" width="960" height="640" alt="" />;
+}
+
 function SearchArtwork() {
   return (
     <svg viewBox="0 0 720 480" aria-hidden="true">
@@ -333,7 +364,7 @@ function ExternalIcon() {
   );
 }
 
-function ProjectSpread({ project, fa }: { project: Project; fa: boolean }) {
+function ProjectSpread({ project, fa, index }: { project: Project; fa: boolean; index: number }) {
   const { Artwork, url, title } = project;
   const link = url ? { href: url, target: "_blank", rel: "noopener noreferrer" } : null;
 
@@ -345,7 +376,7 @@ function ProjectSpread({ project, fa }: { project: Project; fa: boolean }) {
         ) : <Artwork />}
       </div>
       <div className="fp__body">
-        <p className="fp__category"><span>{project.number}</span>{project.category}</p>
+        <p className="fp__category"><span>{(index + 1).toLocaleString(fa ? "fa-IR" : "en", { minimumIntegerDigits: 2 })}</span>{project.category}</p>
         <h3 id={project.id} data-cat-perch="off">
           {link ? <a {...link}>{title}</a> : title}
         </h3>
@@ -371,7 +402,7 @@ export default function FeaturedProjects({ fa }: { fa: boolean }) {
     <section className="fp" id="projects" aria-labelledby="fp-heading">
       <div className="fp__inner">
         <header className="fp__header">
-          <h2 id="fp-heading" data-cat-perch="off">{fa ? "پروژه‌های منتخب" : "Selected work"}<span aria-hidden="true" /></h2>
+          <h2 id="fp-heading" data-cat-perch="off">{fa ? "پروژه‌هام" : "Selected work"}<span aria-hidden="true" /></h2>
           <div className="fp__flight" aria-hidden="true">
             <svg viewBox="0 0 284 128" fill="none">
               <path d="M278 2C245 78 149 121 148 60C147 21 194 23 170 67C147 107 95 97 27 77"
@@ -380,13 +411,13 @@ export default function FeaturedProjects({ fa }: { fa: boolean }) {
             </svg>
             <div data-entity-host=""><i /></div>
           </div>
-          <a className="fp__github" href="https://github.com/tahazolfi" target="_blank" rel="noopener noreferrer">
-            {fa ? "پروژه‌های بیشتر در گیت‌هاب" : "More on GitHub"} <ExternalIcon />
+          <a className="fp__github" href="https://github.com/Taha-Zolfi" target="_blank" rel="noopener noreferrer">
+            {fa ? "بقیهٔ پروژه‌ها در گیت‌هاب" : "More on GitHub"} <ExternalIcon />
           </a>
         </header>
         <ol className="fp__list">
-          {projects(fa).map(project => (
-            <li key={project.id}><ProjectSpread fa={fa} project={project} /></li>
+          {projects(fa).map((project, index) => (
+            <li key={project.id}><ProjectSpread index={index} fa={fa} project={project} /></li>
           ))}
         </ol>
       </div>

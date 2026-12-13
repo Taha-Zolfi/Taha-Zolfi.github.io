@@ -4,10 +4,12 @@ slug: "smooth-scroll-60fps-gsap-lenis-threejs"
 description: "چطور حرکت صفحه را با Lenis نرم کنیم، انیمیشن‌ها را با GSAP هماهنگ کنیم و هزینهٔ رندر Three.js را پایین نگه داریم؟"
 excerpt: "برای هر فریم فقط ۱۶٫۷ میلی‌ثانیه فرصت داریم. در این مقاله نشان می‌دهم چطور اسکرول، انیمیشن و رندر WebGL را با یک حلقه هماهنگ می‌کنم."
 date: "2026-09-08"
-updated: "2026-09-08"
+updated: "2026-12-13T22:54:00Z"
 category: "کارایی وب"
 tags: ["Performance", "GSAP", "Lenis", "Three.js", "Next.js"]
-featured: true
+featured: false
+cover: scroll
+alt: "رشته‌های نور سبز دور یک گوی شیشه‌ای سیاه"
 draft: false
 faq:
   - q: "آیا اسکرول نرم به سئو یا شاخص‌های حیاتی وب آسیب می‌زند؟"
@@ -24,59 +26,16 @@ faq:
 
 برای اسکرول روان باید سه کار را هماهنگ کنیم. ابتدا ورودی را نرم می‌کنیم، بعد زمان‌بندی انیمیشن را به موقعیت صفحه وصل می‌کنیم و در پایان تصویر را می‌کشیم. اگر دو بخش با حلقه‌های جداگانه اجرا شوند، حرکت می‌لرزد. اینجا نشان می‌دهم چطور هر سه را در یک حلقهٔ `requestAnimationFrame` و در محدودهٔ ۱۶٫۷ میلی‌ثانیه اجرا می‌کنم.
 
-**خلاصهٔ روش** این است که Lenis موقعیت اسکرول را تعیین کند، زمان را از تیکر GSAP بگیرد و با هر تغییر، `ScrollTrigger.update` را فراخوانی کند. WebGL هم فقط وقتی تصویر تازه می‌کشد که پیشرفت اسکرول تغییر کرده باشد. با این روش روی لپ‌تاپی پنج‌ساله هم به ۶۰ فریم در ثانیه رسیده‌ام.
+**خلاصهٔ روش** این است که Lenis موقعیت اسکرول را تعیین کند، زمان را از تیکر GSAP بگیرد و با هر تغییر، `ScrollTrigger.update` را فراخوانی کند. WebGL هم فقط وقتی تصویر تازه می‌کشد که پیشرفت اسکرول تغییر کرده باشد. برای اینکه ببینی دستگاهت به ۶۰ فریم می‌رسد یا نه، در پایان زمان هر مرحله را اندازه می‌گیریم.
 
 <figure class="diagram-figure">
-  <svg viewBox="0 0 900 372" role="img" aria-labelledby="pipe-title pipe-desc" class="diagram">
-    <title id="pipe-title">چهار مرحلهٔ پردازش اسکرول</title>
-    <desc id="pipe-desc">ورودی به Lenis می‌رسد و به یک موقعیت پیوسته تبدیل می‌شود. ScrollTrigger زمان‌بندی را تنظیم می‌کند و Three.js فقط هنگام تغییر موقعیت تصویر را می‌کشد.</desc>
-    <defs>
-      <linearGradient id="pipe-accent" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#2bff70" stop-opacity="0.85" />
-        <stop offset="100%" stop-color="#2bff70" stop-opacity="0.08" />
-      </linearGradient>
-      <marker id="pipe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 9 5 L 0 9 z" fill="#2bff70" fill-opacity="0.7" />
-      </marker>
-    </defs>
-    <g font-family="var(--font-body)" direction="rtl" text-anchor="end">
-      <rect x="40" y="18" width="470" height="58" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#eafff2" stroke-opacity="0.14" />
-      <rect x="40" y="18" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="44" fill="#eafff2" font-size="15" letter-spacing="1.6">ورودی ماوس، صفحه‌کلید و لمس</text>
-      <text x="66" y="64" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">مقدار خام، وابسته به دستگاه</text>
-
-      <line x1="275" y1="78" x2="275" y2="100" stroke="#2bff70" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#pipe-arrow)" />
-
-      <rect x="40" y="102" width="470" height="58" rx="10" fill="#2bff70" fill-opacity="0.06" stroke="#2bff70" stroke-opacity="0.35" />
-      <rect x="40" y="102" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="128" fill="#eafff2" font-size="15" letter-spacing="1.6">موقعیت مجازی با Lenis</text>
-      <text x="66" y="148" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">موقعیت پیوسته و مشترک</text>
-
-      <line x1="275" y1="162" x2="275" y2="184" stroke="#2bff70" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#pipe-arrow)" />
-
-      <rect x="40" y="186" width="470" height="58" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#eafff2" stroke-opacity="0.14" />
-      <rect x="40" y="186" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="212" fill="#eafff2" font-size="15" letter-spacing="1.6">زمان‌بندی با GSAP ScrollTrigger</text>
-      <text x="66" y="232" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">نگاشت پیشرفت از صفر تا یک روی خط زمان</text>
-
-      <line x1="275" y1="246" x2="275" y2="268" stroke="#2bff70" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#pipe-arrow)" />
-
-      <rect x="40" y="270" width="470" height="58" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#eafff2" stroke-opacity="0.14" />
-      <rect x="40" y="270" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="296" fill="#eafff2" font-size="15" letter-spacing="1.6">رسم با Three.js و DOM</text>
-      <text x="66" y="316" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">فقط هنگام تغییر پیشرفت</text>
-
-      <text x="540" y="52" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">یک حلقه</text>
-      <text x="540" y="70" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">اجرای فریم با gsap.ticker</text>
-      <text x="540" y="136" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">یک مقدار</text>
-      <text x="540" y="154" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">خواندن lenis.scroll</text>
-      <text x="540" y="220" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">یک به‌روزرسانی</text>
-      <text x="540" y="238" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">ScrollTrigger.update()</text>
-      <text x="540" y="304" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">یک بار رسم</text>
-      <text x="540" y="322" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">فقط در صورت تغییر</text>
-    </g>
-  </svg>
-  <figcaption>یک حلقه، یک موقعیت، یک به‌روزرسانی و یک بار رسم. هر حلقهٔ اضافی می‌تواند باعث لرزش شود.</figcaption>
+  <ol class="scroll-flow">
+    <li><strong>ورودی کاربر</strong>چرخ ماوس، صفحه‌کلید یا لمس</li>
+    <li><strong>Lenis</strong>محاسبهٔ موقعیت اسکرول در این فریم</li>
+    <li><strong>GSAP ScrollTrigger</strong>تبدیل موقعیت صفحه به پیشرفت انیمیشن</li>
+    <li><strong>Three.js</strong>رسم صحنه در صورت تغییر تصویر</li>
+  </ol>
+  <figcaption>هر فریم با یک تیک شروع می‌شود. از ورودی تا رسم تصویر، همه از یک زمان مشترک استفاده می‌کنند.</figcaption>
 </figure>
 
 ## چرا حرکت عادی صفحه گاهی پله‌پله است؟
@@ -284,4 +243,4 @@ reduce.addEventListener("change", (e) => (e.matches ? disable() : enable()));
 
 یک منبع مشترک برای موقعیت، یک حلقهٔ زمان‌بندی، حرکت با تبدیل‌های بصری و رسم فقط هنگام تغییر، چهار انتخابی‌اند که کمک می‌کنند زمان هر فریم در محدودهٔ مناسب بماند.
 
-در صفحهٔ اصلی سایت، اسکرول را امتحان کنید و زمان فریم‌ها را در DevTools ببینید. اگر اندازه‌گیری شما با نتیجهٔ من فرق داشت خوشحال می‌شوم از آن باخبر شوم.
+برای تمرین، انیمیشن ابتدای [صفحهٔ اصلی](/) را در پنل Performance ضبط کنید. روی طولانی‌ترین فریم زوم کنید. بیشتر زمانش صرف اجرای جاوااسکریپت شده یا رسم تصویر؟

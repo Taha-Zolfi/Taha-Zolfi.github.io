@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
 import { JsonLd } from "@/components/blog/JsonLd";
-import PixelCat from "@/components/PixelCat";
 import { fontVariables } from "./fonts";
 import { site } from "@/lib/blog/config";
 import "./globals.css";
@@ -10,6 +9,7 @@ import "../components/digital-entity.css";
 import "../components/featured-projects.css";
 import "../components/portfolio-continuation.css";
 import "../components/pixel-cat.css";
+import "../components/blog/journal.css";
 
 const personId = `${site.url}/#person`;
 
@@ -41,7 +41,7 @@ const identity = [
 
 export function metadataFor(fa: boolean): Metadata {
   const title = fa ? "طاها زلفی | توسعه‌دهنده فول‌استک" : `${site.name} — Full-Stack Developer`;
-  const description = fa ? "نمونه‌کارها، مهارت‌ها و مسیر برنامه‌نویسی طاها زلفی، توسعه‌دهنده وب و نرم‌افزارهای تحت وب." : site.description;
+  const description = fa ? "من طاها زلفی‌ام، توسعه‌دهندهٔ فول‌استک. اینجا می‌تونی پروژه‌هام رو ببینی و دربارهٔ طراحی رابط کاربری، سرعت سایت و برنامه‌نویسی وب بخونی." : site.description;
   const url = fa ? "/" : "/en/";
   return {
     // Every relative URL in the tree resolves against this, so canonicals,
@@ -49,7 +49,7 @@ export function metadataFor(fa: boolean): Metadata {
     metadataBase: new URL(site.url),
     title: {
       default: title,
-      template: `%s | ${site.name}`,
+      template: fa ? "%s | طاها زلفی" : `%s | ${site.name}`,
     },
     description,
     applicationName: site.name,
@@ -76,6 +76,7 @@ export function metadataFor(fa: boolean): Metadata {
       title,
       description,
       locale: fa ? "fa_IR" : site.locale,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -83,6 +84,7 @@ export function metadataFor(fa: boolean): Metadata {
       creator: site.twitter,
       title,
       description,
+      images: ["/opengraph-image"],
     },
   };
 }
@@ -100,7 +102,6 @@ export default function SiteLayout({ children, fa }: { children: React.ReactNode
       <body>
         <JsonLd data={identity} />
         {children}
-        <PixelCat fa={fa} />
       </body>
     </html>
   );

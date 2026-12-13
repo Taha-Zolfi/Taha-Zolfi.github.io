@@ -16,21 +16,6 @@ import type { FaqItem, Post, PostLink } from "./types";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
 
-/** Deterministic cover art so every post has a visual identity with zero assets. */
-const COVERS = [
-  { from: "#0b2f1c", to: "#010403", glyph: "01" },
-  { from: "#0a2733", to: "#010403", glyph: "02" },
-  { from: "#2a2410", to: "#010403", glyph: "03" },
-  { from: "#2b1230", to: "#010403", glyph: "04" },
-  { from: "#122c1f", to: "#010403", glyph: "05" },
-];
-
-function coverFor(slug: string) {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i += 1) hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
-  return COVERS[hash % COVERS.length];
-}
-
 function asArray(value: unknown): string[] {
   if (Array.isArray(value)) return value.map(String);
   if (typeof value === "string" && value.trim()) return value.split(",").map((s) => s.trim());
@@ -77,11 +62,15 @@ function buildPost(fileName: string, directory: string): Post {
     tags: asArray(data.tags),
     date,
     updated,
-    readingMinutes: Math.max(1, Math.round(wordCount / 220)),
+    readingMinutes: Math.max(1, Math.ceil(wordCount / 200)),
     wordCount,
     featured: data.featured === true,
     draft: data.draft === true,
-    cover: coverFor(slug),
+    cover: {
+      src: `/journal/${data.cover ?? "scroll"}-1280.webp`,
+      small: `/journal/${data.cover ?? "scroll"}-480.webp`,
+      alt: String(data.alt ?? ""),
+    },
     html,
     toc,
     faq: asFaq(data.faq),
@@ -123,13 +112,13 @@ export function getPost(slug: string, fa = false): Post | undefined {
 
 /** Slim shape for cards — keeps the index payload small. */
 export function toLink(post: Post): PostLink {
-  const { slug, title, excerpt, date, readingMinutes, category, cover } = post;
-  return { slug, title, excerpt, date, readingMinutes, category, cover };
+  const { slug, title, excerpt, date, readingMinutes, category, tags, cover } = post;
+  return { slug, title, excerpt, date, readingMinutes, category, tags, cover };
 }
 
 /** Neighbouring posts, used for the "read next" internal-link block. */
-export function getAdjacentPosts(slug: string): { prev?: PostLink; next?: PostLink } {
-  const posts = load();
+export function getAdjacentPosts(slug: string, fa = false): { prev?: PostLink; next?: PostLink } {
+  const posts = load(fa);
   const index = posts.findIndex((post) => post.slug === slug);
   if (index === -1) return {};
   return {

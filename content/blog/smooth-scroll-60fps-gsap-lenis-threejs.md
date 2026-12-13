@@ -4,10 +4,12 @@ slug: "smooth-scroll-60fps-gsap-lenis-threejs"
 description: "How to build buttery smooth scroll: Lenis for inertia, GSAP ScrollTrigger for choreography, and a Three.js layer that never drops a frame."
 excerpt: "Three layers, one rAF loop, a 16.7ms budget. The exact wiring I use to keep scroll-driven WebGL at a locked 60fps."
 date: "2026-09-08"
-updated: "2026-09-08"
+updated: "2026-12-13T22:54:00Z"
 category: "Performance"
 tags: ["Performance", "GSAP", "Lenis", "Three.js", "Next.js"]
-featured: true
+featured: false
+cover: scroll
+alt: "A ribbon of green light winding around a black glass sphere"
 draft: false
 faq:
   - q: "Does smooth scrolling hurt SEO or Core Web Vitals?"
@@ -24,59 +26,16 @@ faq:
 
 Smooth scrolling on the web is not one technique. It is three systems stacked on top of each other — input smoothing, animation choreography, and rendering — and the moment two of them run on separate frame loops, you get jitter. This article is the wiring I use to keep all three on a single `requestAnimationFrame` loop and inside a 16.7ms budget.
 
-**The short version:** let Lenis own the scroll position, drive it from GSAP's ticker instead of its own rAF, feed every scroll update into `ScrollTrigger.update`, and render WebGL only when the scroll progress actually changed. Do that and a scroll-driven Three.js scene holds 60fps on a five-year-old laptop.
+**The short version:** let Lenis own the scroll position, drive it from GSAP's ticker instead of its own rAF, feed every scroll update into `ScrollTrigger.update`, and render WebGL only when the scroll progress actually changed. Measure the cost of each stage to see whether the scene can hold 60fps on your device.
 
 <figure class="diagram-figure">
-  <svg viewBox="0 0 900 372" role="img" aria-labelledby="pipe-title pipe-desc" class="diagram">
-    <title id="pipe-title">The four layers of a scroll pipeline</title>
-    <desc id="pipe-desc">Wheel and touch input is normalised by Lenis into a single eased virtual scroll position. GSAP ScrollTrigger maps that position onto timelines, and the Three.js renderer draws only when the position changed. Every layer is driven from one requestAnimationFrame loop.</desc>
-    <defs>
-      <linearGradient id="pipe-accent" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#2bff70" stop-opacity="0.85" />
-        <stop offset="100%" stop-color="#2bff70" stop-opacity="0.08" />
-      </linearGradient>
-      <marker id="pipe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 9 5 L 0 9 z" fill="#2bff70" fill-opacity="0.7" />
-      </marker>
-    </defs>
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
-      <rect x="40" y="18" width="470" height="58" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#eafff2" stroke-opacity="0.14" />
-      <rect x="40" y="18" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="44" fill="#eafff2" font-size="15" letter-spacing="1.6">INPUT — wheel / keyboard / touch</text>
-      <text x="66" y="64" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">raw deltas, unthrottled, device dependent</text>
-
-      <line x1="275" y1="78" x2="275" y2="100" stroke="#2bff70" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#pipe-arrow)" />
-
-      <rect x="40" y="102" width="470" height="58" rx="10" fill="#2bff70" fill-opacity="0.06" stroke="#2bff70" stroke-opacity="0.35" />
-      <rect x="40" y="102" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="128" fill="#eafff2" font-size="15" letter-spacing="1.6">VIRTUAL SCROLL — Lenis</text>
-      <text x="66" y="148" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">eased position, one source of truth</text>
-
-      <line x1="275" y1="162" x2="275" y2="184" stroke="#2bff70" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#pipe-arrow)" />
-
-      <rect x="40" y="186" width="470" height="58" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#eafff2" stroke-opacity="0.14" />
-      <rect x="40" y="186" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="212" fill="#eafff2" font-size="15" letter-spacing="1.6">CHOREOGRAPHY — GSAP ScrollTrigger</text>
-      <text x="66" y="232" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">progress 0 → 1 mapped onto timelines</text>
-
-      <line x1="275" y1="246" x2="275" y2="268" stroke="#2bff70" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#pipe-arrow)" />
-
-      <rect x="40" y="270" width="470" height="58" rx="10" fill="#ffffff" fill-opacity="0.03" stroke="#eafff2" stroke-opacity="0.14" />
-      <rect x="40" y="270" width="5" height="58" rx="2.5" fill="url(#pipe-accent)" />
-      <text x="66" y="296" fill="#eafff2" font-size="15" letter-spacing="1.6">RENDER — Three.js / DOM</text>
-      <text x="66" y="316" fill="#eafff2" fill-opacity="0.5" font-size="11.5" letter-spacing="0.8">drawn only when progress changed</text>
-
-      <text x="540" y="52" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">1 LOOP</text>
-      <text x="540" y="70" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">gsap.ticker drives rAF</text>
-      <text x="540" y="136" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">1 VALUE</text>
-      <text x="540" y="154" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">lenis.scroll, never offsetTop</text>
-      <text x="540" y="220" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">1 UPDATE</text>
-      <text x="540" y="238" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">ScrollTrigger.update()</text>
-      <text x="540" y="304" fill="#2bff70" fill-opacity="0.75" font-size="11" letter-spacing="1.2">1 PAINT</text>
-      <text x="540" y="322" fill="#eafff2" fill-opacity="0.45" font-size="11" letter-spacing="0.6">renderer only if dirty</text>
-    </g>
-  </svg>
-  <figcaption>One loop, one scroll value, one update, one paint. Every extra rAF loop is a source of jitter.</figcaption>
+  <ol class="scroll-flow">
+    <li><strong>Input</strong>Wheel, keyboard or touch</li>
+    <li><strong>Lenis</strong>Compute the scroll position for this frame</li>
+    <li><strong>GSAP ScrollTrigger</strong>Map the position to animation progress</li>
+    <li><strong>Three.js</strong>Redraw if the scene changed</li>
+  </ol>
+  <figcaption>One tick starts a frame. Each stage uses the same clock, from input to rendering.</figcaption>
 </figure>
 
 ## Why native scroll feels “cheap” in the first place
@@ -284,4 +243,4 @@ The built-in DevTools FPS meter is a start, but it hides *why* a frame was slow.
 
 Smooth scroll is an architecture problem, not a plugin problem. One source of truth for position, one rAF loop, transform-only animation, and a renderer that draws only when something moved. Get those four right and the frame budget stops being a constraint you fight and becomes one you simply stay inside.
 
-The version of this pipeline running on the home page of this site is the same one described above — scroll it, open DevTools, and check the frame timing. If it holds 60fps on your machine and not on mine, I want to know about it.
+For practice, record the animation on the [home page](/en/) in the Performance panel. Zoom in on the longest frame. Did the browser spend more time running JavaScript or painting pixels?

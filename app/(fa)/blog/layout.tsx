@@ -1,25 +1,9 @@
-import { JournalLanguage } from "@/components/blog/JournalLanguage";
-import "@/components/blog/blog.css";
+import { BlogShell } from "@/components/blog/BlogShell";
 
+/**
+ * Blog routes only need the shared chrome — the Person and WebSite nodes
+ * that every route depends on are declared once in the root layout.
+ */
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="blog">
-      <a className="skip-link" href="#main">رفتن به محتوا</a>
-      <header className="topbar">
-        <nav className="shell topbar__inner" aria-label="منوی اصلی">
-          <a className="brand" href="/"><span className="brand__dot" />طاها زلفی</a>
-          <div className="topnav">
-            <a className="topnav__link" href="/blog/">وبلاگ</a>
-            <JournalLanguage />
-          </div>
-        </nav>
-      </header>
-      <main id="main">{children}</main>
-      <footer className="shell footer__base">
-        <a href="/#top">دربارهٔ من</a>
-        <a href="/#contact">تماس</a>
-        <a href="/feed.xml">خوراک RSS انگلیسی</a>
-      </footer>
-    </div>
-  );
+  return <BlogShell fa>{children}</BlogShell>;
 }

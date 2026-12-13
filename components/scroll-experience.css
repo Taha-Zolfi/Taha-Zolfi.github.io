@@ -251,10 +251,10 @@
 :lang(fa).scroll-experience .se-title {
   width: max-content;
   aspect-ratio: auto;
-  font: 900 min(28cqw, 39cqh)/1.22 var(--font-hero);
+  font: 900 min(23cqw, 31cqh)/1.22 var(--font-hero);
   text-align: center;
   white-space: nowrap;
   color: #f4fcfa;
 }
 :lang(fa).scroll-experience .se-title:last-child { top: 42%; }
-.scroll-experience .se-title small { display: block; font-size: .29em; }
+.scroll-experience .se-title small { display: block; font-size: .38em; }

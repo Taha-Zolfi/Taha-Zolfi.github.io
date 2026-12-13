@@ -26,23 +26,13 @@ export type PostMeta = {
   wordCount: number;
   featured: boolean;
   draft: boolean;
-  /** Short, shareable one-liner used by the OG image and the RSS feed. */
-  cover: { from: string; to: string; glyph: string };
+  cover: { src: string; small: string; alt: string };
 };
 
 export type Post = PostMeta & {
-  /** Sanitised-by-construction HTML produced at build time from markdown. */
   html: string;
   toc: TocItem[];
   faq: FaqItem[];
 };
 
-export type PostLink = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readingMinutes: number;
-  category: string;
-  cover: { from: string; to: string; glyph: string };
-};
+export type PostLink = Pick<PostMeta, "slug" | "title" | "excerpt" | "date" | "readingMinutes" | "category" | "tags" | "cover">;

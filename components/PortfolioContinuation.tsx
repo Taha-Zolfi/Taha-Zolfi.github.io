@@ -8,24 +8,24 @@ import { gateTop } from "@/lib/scrollGate";
    --------------------------------------------------------------- */
 function content(fa: boolean) {
   const STATS = [
-    { value: 8, suffix: "+", label: fa ? "سال برنامه‌نویسی" : "Years programming", copy: fa ? "از هشت‌سالگی با پایتون شروع کردم." : "I started with Python at age eight." },
-    { value: 4, suffix: "+", label: fa ? "پروژهٔ بزرگ" : "Major projects shipped", copy: fa ? "از طرح اولیه تا انتشار." : "From the first sketch to production." },
-    { value: 200, suffix: fa ? " هزار+" : "K+", label: fa ? "مخاطب" : "People reached", copy: fa ? "از طریق محصولاتی که برای مشتریانم ساختم." : "Through products I built for clients." },
+    { value: 8, suffix: "+", label: fa ? "سال برنامه‌نویسی" : "Years programming", copy: fa ? "اولین برنامه‌م رو با پایتون نوشتم." : "I started with Python at age eight." },
+    { value: 4, suffix: "+", label: fa ? "پروژهٔ منتشرشده" : "Major projects shipped", copy: fa ? "از فروشگاه اینترنتی تا نرم‌افزار کافه" : "From the first sketch to production." },
+    { value: 200, suffix: fa ? " هزار+" : "K+", label: fa ? "مخاطب" : "People reached", copy: fa ? "در شبکه‌های اجتماعی علی‌شاین" : "Through products I built for clients." },
   ];
 
   const FOCUS = [
-    { title: fa ? "هوش مصنوعی" : "Artificial intelligence", copy: fa ? "مدل‌ها و عامل‌هایی که انجام کارها را آسان‌تر می‌کنند." : "Models and agents that help people get work done." },
-    { title: fa ? "یادگیری ماشین" : "Machine learning", copy: fa ? "پیدا کردن الگوها در نحوهٔ استفاده از محصول." : "Finding patterns in how people use a product." },
-    { title: fa ? "رابط‌های هوشمند" : "Intelligent interfaces", copy: fa ? "تجربه‌ای که با نیاز هر کاربر سازگار می‌شود." : "Adapting the experience to each person." },
+    { title: fa ? "هوش مصنوعی" : "Artificial intelligence", copy: fa ? "کدوم کارهای تکراری رو می‌شه به یک دستیار سپرد؟" : "Models and agents that help people get work done." },
+    { title: fa ? "یادگیری ماشین" : "Machine learning", copy: fa ? "از جست‌وجوهای قبلی چه چیزهایی می‌شه فهمید؟" : "Finding patterns in how people use a product." },
+    { title: fa ? "رابط‌های هوشمند" : "Intelligent interfaces", copy: fa ? "کی پیشنهاد بدیم و کی بذاریم کاربر خودش انتخاب کنه؟" : "Adapting the experience to each person." },
   ];
 
   const JOURNEY = [
-    { year: "2015", title: fa ? "اولین خط‌های کد" : "First lines of code", copy: fa ? "در هشت‌سالگی اولین برنامه‌ام را با پایتون نوشتم." : "At eight, I wrote my first program in Python." },
-    { year: "2019", title: fa ? "آشنایی با وب" : "Discovering the web", copy: fa ? "با HTML، CSS و جاوااسکریپت ساختن صفحه‌های وب را شروع کردم." : "HTML, CSS and JavaScript got me building for the browser." },
-    { year: "2022", title: fa ? "توسعهٔ فول‌استک" : "Going full-stack", copy: fa ? "طراحی و توسعهٔ همهٔ بخش‌های یک برنامه را به عهده گرفتم." : "I started designing and building entire applications." },
-    { year: "2023", title: fa ? "کار برای مشتریان" : "Shipping for clients", copy: fa ? "ایده‌های مشتریان را به محصولاتی قابل استفاده تبدیل کردم." : "I took projects from an idea to a product people could use." },
-    { year: "2024", title: fa ? "سئو و رشد" : "SEO and growth", copy: fa ? "یاد گرفتم چطور کمک کنم کاربران از طریق جست‌وجو محصولات را پیدا کنند." : "I learned how to help people find those products through search." },
-    { year: fa ? "امروز" : "Now", title: fa ? "کاوش در هوش مصنوعی" : "Exploring AI", copy: fa ? "روی رابط‌هایی کار می‌کنم که از رفتار کاربران یاد می‌گیرند." : "I’m building interfaces that learn from the people using them." },
+    { year: "2015", title: fa ? "اولین خط‌های کد" : "First lines of code", copy: fa ? "هشت سالم بود که با پایتون اولین برنامه‌م رو نوشتم." : "At eight, I wrote my first program in Python." },
+    { year: "2019", title: fa ? "آشنایی با وب" : "Discovering the web", copy: fa ? "اول با HTML و CSS صفحه ساختم و بعد با جاوااسکریپت یاد گرفتم چطور با کلیک روی یه دکمه، محتوای صفحه رو عوض کنم." : "HTML, CSS and JavaScript got me building for the browser." },
+    { year: "2022", title: fa ? "توسعهٔ فول‌استک" : "Going full-stack", copy: fa ? "از ظاهر صفحه رفتم سراغ سرور و دیتابیس. حالا می‌تونستم یک برنامه رو از اول تا آخر بسازم." : "I started designing and building entire applications." },
+    { year: "2023", title: fa ? "کار برای مشتریان" : "Shipping for clients", copy: fa ? "پای پروژه‌های واقعی که وسط اومد، باید می‌فهمیدم مشتری دقیقاً کجای کارش گیر می‌کنه." : "I took projects from an idea to a product people could use." },
+    { year: "2024", title: fa ? "سئو و رشد" : "SEO and growth", copy: fa ? "بعد از ساخت سایت، سؤال بعدی این بود که چطور آدم‌ها از گوگل پیداش کنن." : "I learned how to help people find those products through search." },
+    { year: fa ? "امروز" : "Now", title: fa ? "یادگیری هوش مصنوعی" : "Exploring AI", copy: fa ? "این روزها دارم امتحان می‌کنم که چطور می‌شه از روی خریدهای قبلی، پیشنهادهای بهتری به مشتری داد." : "I’m building interfaces that learn from the people using them." },
   ];
 
   return { STATS, FOCUS, JOURNEY };
@@ -38,19 +38,20 @@ function ArrowUp() {
   return <svg className="pc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>;
 }
 
-function useCountUp(rootRef: React.RefObject<HTMLDivElement | null>) {
+function useCountUp(rootRef: React.RefObject<HTMLDivElement | null>, fa: boolean) {
   useEffect(() => {
     const row = rootRef.current?.querySelector(".pc-stats");
     if (!row) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) return;
+    const counter = new Intl.NumberFormat(fa ? "fa-IR" : "en");
     const values = Array.from(row.querySelectorAll<HTMLElement>("[data-count]"));
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) {
         if (frame) {
           cancelAnimationFrame(frame);
-          values.forEach(el => { el.textContent = el.dataset.count!; });
+          values.forEach(el => { el.textContent = counter.format(Number(el.dataset.count)); });
           observer.disconnect();
         }
         return;
@@ -59,7 +60,7 @@ function useCountUp(rootRef: React.RefObject<HTMLDivElement | null>) {
       const tick = (now: number) => {
         const t = motion.matches ? 1 : Math.min(1, (now-start)/1100);
         for (const el of values) {
-          const next = String(Math.round(Number(el.dataset.count) * (1-Math.pow(1-t,4))));
+          const next = counter.format(Math.round(Number(el.dataset.count) * (1-Math.pow(1-t,4))));
           if (el.textContent !== next) el.textContent = next;
         }
         if (t < 1) frame = requestAnimationFrame(tick);
@@ -72,7 +73,7 @@ function useCountUp(rootRef: React.RefObject<HTMLDivElement | null>) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [rootRef]);
+  }, [rootRef, fa]);
 }
 
 
@@ -643,12 +644,12 @@ function OrbitDrawing() {
   );
 }
 
-export default function PortfolioContinuation({ fa }: { fa: boolean }) {
+export default function PortfolioContinuation({ fa, children }: { fa: boolean; children: React.ReactNode }) {
   const { STATS, FOCUS, JOURNEY } = content(fa);
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useCortexField(canvasRef);
-  useCountUp(rootRef);
+  useCountUp(rootRef, fa);
   useJourney(rootRef);
 
   const backToTop = () => {
@@ -666,8 +667,8 @@ export default function PortfolioContinuation({ fa }: { fa: boolean }) {
           <ul className="pc-stats">
             {STATS.map(stat => (
               <li className="pc-stat" data-cat-perch="off" key={stat.label}>
-                <div aria-hidden="true"><span data-count={stat.value}>{stat.value}</span>{stat.suffix}</div>
-                <p><span className="sr-only">{stat.value}{stat.suffix} </span>{stat.label}</p>
+                <div aria-hidden="true"><span data-count={stat.value}>{stat.value.toLocaleString(fa ? "fa-IR" : "en")}</span>{stat.suffix}</div>
+                <p><span className="sr-only">{stat.value.toLocaleString(fa ? "fa-IR" : "en")}{stat.suffix} </span>{stat.label}</p>
                 <small>{stat.copy}</small>
               </li>
             ))}
@@ -678,8 +679,8 @@ export default function PortfolioContinuation({ fa }: { fa: boolean }) {
       <section className="pc-evo pc-shell" id="intelligence" aria-labelledby="evo-heading">
         <div className="pc-evo__copy">
           <p className="pc-kicker">{fa ? "این روزها" : "Current focus"}</p>
-          <h2 id="evo-heading" data-cat-perch="off">{fa ? "نرم‌افزاری" : "Software"}<br />{fa ? "که یاد می‌گیرد" : "that learns"}<span className="pc-period" /></h2>
-          <p className="pc-intro">{fa ? "بررسی می‌کنم چطور یک برنامهٔ وب می‌تواند از رفتار کاربران یاد بگیرد و خودش را با نیازهای بعدی آن‌ها هماهنگ کند." : "I’m exploring how a web app can learn from the way people use it and adapt to what they need next."}</p>
+          <h2 id="evo-heading" data-cat-perch="off">{fa ? "وقتی نرم‌افزار" : "Software"}<br />{fa ? "یاد می‌گیره" : "that learns"}<span className="pc-period" /></h2>
+          <p className="pc-intro">{fa ? "فرض کن هر بار برای خرید قهوه، اول سراغ دانه‌های کم‌اسید می‌ری. اگه دفعهٔ بعد فروشگاه اون‌ها رو زودتر نشونت بده، انتخابت راحت‌تر می‌شه؟ این همون چیزیه که این روزها روش کار می‌کنم." : "I’m exploring how a web app can learn from the way people use it and adapt to what they need next."}</p>
         </div>
         <figure className="pc-evo__field">
           <div className="pc-cortex">
@@ -689,7 +690,7 @@ export default function PortfolioContinuation({ fa }: { fa: boolean }) {
             <span className="sr-only">{fa ? "مدل تعاملی مغز. با لمس مدل یا دکمهٔ زیر، گروهی از اتصال‌ها را فعال کنید." : "An interactive model of a brain. Activate a cluster of connections with a tap or the button below."}</span>
             <button type="button" data-cat-perch="off" className="pc-fire" aria-controls="pc-cortex">
               <svg viewBox="0 0 26 20" className="pc-ico" aria-hidden="true"><path d="M1 10h6l3-8 5 16 3-8h7" /></svg>
-              {fa ? "ارسال پالس" : "Send a pulse"}
+              {fa ? "یه پالس بفرست" : "Send a pulse"}
             </button>
           </figcaption>
         </figure>
@@ -709,25 +710,27 @@ export default function PortfolioContinuation({ fa }: { fa: boolean }) {
 
       <section className="pc-trajectory pc-shell" id="journey" aria-labelledby="journey-heading">
         <header>
-          <p className="pc-kicker">{fa ? "مسیر من" : "My journey"}</p>
+          <p className="pc-kicker">{fa ? "داستان من" : "My journey"}</p>
           <h2 id="journey-heading" data-cat-perch="off">{fa ? "از پایتون" : "From Python"}<br />{fa ? "تا هوش مصنوعی" : "to AI"}<span className="pc-period" /></h2>
           <OrbitDrawing />
         </header>
         <ol className="pc-path">
           {JOURNEY.map(item => (
             <li className="pc-stop" key={item.year}>
-              <span className="pc-year">{item.year}</span>
+              <span className="pc-year">{fa && Number(item.year) ? Number(item.year).toLocaleString("fa-IR", { useGrouping: false }) : item.year}</span>
               <div><h3 data-cat-perch="off">{item.title}</h3><p>{item.copy}</p></div>
             </li>
           ))}
         </ol>
       </section>
 
+      {children}
+
       <section className="pc-contact" id="contact" aria-labelledby="contact-heading">
         <div className="pc-shell pc-contact__inner">
           <div className="pc-contact__copy">
-            <p className="pc-kicker"><i />{fa ? "آمادهٔ همکاری در پروژه‌های جدید" : "Available for new projects"}</p>
-            <h2 id="contact-heading" data-cat-perch="off">{fa ? "گفت‌وگو کنیم" : "Let’s talk"}<span className="pc-period" /></h2>
+            <p className="pc-kicker"><i />{fa ? "برای پروژهٔ جدید وقت دارم" : "Available for new projects"}</p>
+            <h2 id="contact-heading" data-cat-perch="off">{fa ? "بیا حرف بزنیم" : "Let’s talk"}<span className="pc-period" /></h2>
             <a className="pc-mail" href="mailto:tahazolfi01@gmail.com">
               tahazolfi01@gmail.com <ArrowUpRight />
             </a>
@@ -753,7 +756,7 @@ export default function PortfolioContinuation({ fa }: { fa: boolean }) {
 
       <footer className="pc-footer pc-shell">
         <p>© {new Date().getFullYear()} {fa ? "طاها زلفی. همهٔ حقوق محفوظ است." : "Taha Zolfi. All rights reserved."}</p>
-        <p>{fa ? "طراحی و ساخت با Next.js" : "Designed & built with Next.js"}</p>
+        <p>{fa ? "با Next.js ساختمش" : "Designed & built with Next.js"}</p>
         <button type="button" data-cat-perch="off" onClick={backToTop}>{fa ? "بازگشت به بالا" : "Back to top"}<ArrowUp /></button>
       </footer>
     </div>

@@ -254,3 +254,4 @@
 @media (prefers-reduced-motion: reduce) {
   .fp .fp__icon, .fp a:hover .fp__icon { transition: none; transform: none; }
 }
+.fp__cover img { width: 100%; height: 100%; display: block; object-fit: cover; }

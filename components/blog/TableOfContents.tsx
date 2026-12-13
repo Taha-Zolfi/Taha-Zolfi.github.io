@@ -66,9 +66,9 @@ export function TableOfContents({
 
   if (variant === "inline") {
     return (
-      <details className="toc toc--inline" open>
+      <details className="toc toc--inline">
         <summary>
-          <p className="toc__title">{fa ? "در این مقاله" : "On this page"} · {items.length} {fa ? "بخش" : "sections"}</p>
+          <p className="toc__title">{fa ? "در این مقاله" : "On this page"} · {items.length.toLocaleString(fa ? "fa-IR" : "en")} {fa ? "بخش" : "sections"}</p>
           <span className="eyebrow" aria-hidden="true">
             +
           </span>
@@ -82,7 +82,7 @@ export function TableOfContents({
     <nav className="toc" aria-label={fa ? "فهرست مطالب" : "Table of contents"}>
       <p className="toc__title">{fa ? "در این مقاله" : "On this page"}</p>
       {list}
-      <p className="toc__meter">{items.length} {fa ? "بخش" : "sections"}</p>
+      <p className="toc__meter">{items.length.toLocaleString(fa ? "fa-IR" : "en")} {fa ? "بخش" : "sections"}</p>
     </nav>
   );
 }

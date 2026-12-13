@@ -20,7 +20,7 @@ const longFormatter = new Intl.DateTimeFormat("en-GB", {
 });
 
 export function formatDate(iso: string, fa = false): string {
-  if (fa) return new Date(iso).toLocaleDateString("fa-IR", { dateStyle: "long", timeZone: "UTC" });
+  if (fa) return new Date(iso).toLocaleDateString("fa-IR", { dateStyle: "long", timeZone: "Asia/Tehran" });
   return dateFormatter.format(new Date(iso));
 }
 

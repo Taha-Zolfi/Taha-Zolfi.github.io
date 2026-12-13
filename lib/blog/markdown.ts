@@ -120,6 +120,7 @@ function walk(tokens: Token[], out: { id: string; text: string; level: 2 | 3 }[]
 export function countWords(markdown: string): number {
   const text = markdown
     .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/[#>*_`~\-[\]()!]/g, " ");
   return text.split(/\s+/).filter(Boolean).length;

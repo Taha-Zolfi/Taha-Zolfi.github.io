@@ -19,7 +19,7 @@ export const site = {
   email: "hello@tahazolfi.dev",
   twitter: "@tahazolfi",
   social: [
-    "https://github.com/tahazolfi",
+    "https://github.com/Taha-Zolfi",
     "https://x.com/tahazolfi",
     "https://www.linkedin.com/in/tahazolfi",
   ],

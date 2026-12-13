@@ -62,13 +62,13 @@ export default function DigitalEntity({ fa }: { fa: boolean }) {
             <a className="nav__link" href="#projects">{fa ? "پروژه‌ها" : "Projects"}</a>
             <a className="nav__link" href="#skills">{fa ? "مهارت‌ها" : "Skills"}</a>
             <a className="nav__link" href="#journey">{fa ? "مسیر من" : "Journey"}</a>
-            <a className="nav__link" href="https://github.com/tahazolfi" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="nav__link" href="#journal">{fa ? "وبلاگ" : "Journal"}</a>
             <a className="nav__link" href="#contact">{fa ? "تماس" : "Contact"}</a>
             <span className="nav__ind" id="navInd" aria-hidden="true" />
           </nav>
           <div className="topbar__right">
             <LanguageLink fa={fa} path="/#top" />
-            <a className="btn" href="mailto:hello@tahazolfi.dev"><span>{fa ? "گفت‌وگو کنیم" : "Let's talk"}</span><svg className="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+            <a className="btn" href="mailto:hello@tahazolfi.dev"><span>{fa ? "در تماس باشیم" : "Let's talk"}</span><svg className="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             <button className="icon-btn" id="themeBtn" aria-label={fa ? "تغییر به حالت روشن" : "Switch to light theme"}><svg className="sico icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg><svg className="sico icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></button>
             <button className="icon-btn burger" id="burger" aria-label={fa ? "باز کردن منو" : "Open menu"} aria-expanded="false" aria-controls="nav"><svg className="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
           </div>
@@ -81,7 +81,7 @@ export default function DigitalEntity({ fa }: { fa: boolean }) {
               {fa ? "توسعه‌دهنده فول‌استک" : "Full-stack developer"}
             </p>
             <h1 className="title" id="entity-name" data-cat-perch="off">{fa ? "طاها زلفی" : "Taha Zolfi"}<span aria-hidden="true" /></h1>
-            <p className="lede">{fa ? "با کد تمیز و طراحی دقیق رابط کاربری، برنامه‌های وب سریع و مقیاس‌پذیر می‌سازم." : "I build fast, scalable web applications with clean code and thoughtfully designed interfaces."}</p>
+            <p className="lede">{fa ? "برای وب برنامه می‌نویسم. از فروشگاهی که توش قهوه می‌خری تا نرم‌افزاری که سفارش قهوه‌ت رو از صندوق به باریستا می‌رسونه." : "I build fast, scalable web applications with clean code and thoughtfully designed interfaces."}</p>
 
             <div className="hero__links">
               <a className="btn project-link" data-cat-perch="off" href="#projects">
@@ -89,28 +89,28 @@ export default function DigitalEntity({ fa }: { fa: boolean }) {
                 <svg className="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
               </a>
               <aside className="rail" aria-label={fa ? "شبکه‌های اجتماعی" : "Social links"}>
-                <a href="https://github.com/tahazolfi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i className="ico" style={{ ["--u" as string]: "url(https://cdn.simpleicons.org/github)" }} aria-hidden="true" /></a>
+                <a href="https://github.com/Taha-Zolfi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i className="ico" style={{ ["--u" as string]: "url(/icons/github.svg)" }} aria-hidden="true" /></a>
                 <a href="https://linkedin.com/in/tahazolfi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg className="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.9 21h4.15V9.5H2.9V21Zm6.77 0h4.15v-6.2c0-1.63.31-3.2 2.33-3.2 1.99 0 2.02 1.86 2.02 3.3V21H22.3v-6.94c0-3.6-.78-6.36-4.98-6.36-2.02 0-3.38 1.11-3.93 2.16h-.06V9.5H9.67V21Z" /></svg></a>
                 <a href="mailto:hello@tahazolfi.dev" aria-label={fa ? "ایمیل" : "Email"}><svg className="sico" style={{ width: 19, height: 19 }} viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.6 7 8.4 5.6L20.4 7" /></svg></a>
-                <a href="https://t.me/tahazolfi" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i className="ico" style={{ ["--u" as string]: "url(https://cdn.simpleicons.org/telegram)" }} aria-hidden="true" /></a>
-                <a href="https://instagram.com/tahazolfi" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="ico" style={{ ["--u" as string]: "url(https://cdn.simpleicons.org/instagram)" }} aria-hidden="true" /></a>
+                <a href="https://t.me/tahazolfi" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i className="ico" style={{ ["--u" as string]: "url(/icons/telegram.svg)" }} aria-hidden="true" /></a>
+                <a href="https://instagram.com/tahazolfi" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="ico" style={{ ["--u" as string]: "url(/icons/instagram.svg)" }} aria-hidden="true" /></a>
               </aside>
             </div>
             <ul className="stats">
               <li><b>{fa ? "ایران" : "Iran"}</b><span>{fa ? "متولد ۲۰۰۷" : "Born in 2007"}</span></li>
               <li><b>{fa ? "بیش از ۸ سال" : "8+ years"}</b><span>{fa ? "برنامه‌نویسی" : "Programming"}</span></li>
-              <li><b>{fa ? "هوش مصنوعی" : "AI"}</b><span>{fa ? "گام بعدی" : "Exploring next"}</span></li>
+              <li><b>{fa ? "هوش مصنوعی" : "AI"}</b><span>{fa ? "این روزها" : "Exploring next"}</span></li>
             </ul>
           </div>
           <Portrait />
         </section>
 
         <section className="stack" id="skills" aria-label={fa ? "فناوری‌هایی که استفاده می‌کنم" : "Technologies I work with"}>
-          <p className="stack__label">{fa ? "ابزارهای من" : "I work with"}</p>
+          <p className="stack__label">{fa ? "با این‌ها کار می‌کنم" : "I work with"}</p>
           <ul className="stack__list">
-            {[["nextdotjs", "Next.js"], ["react", "React"], ["typescript", "TypeScript"], ["nodedotjs", "Node.js"], ["postgresql", "PostgreSQL"], ["python", "Python"], ["django", "Django"]].map(([icon, label]) => <li key={label}><i className="ico" style={{ ["--u" as string]: `url(https://cdn.simpleicons.org/${icon})` }} /><span>{label}</span></li>)}
+            {[["nextdotjs", "Next.js"], ["react", "React"], ["typescript", "TypeScript"], ["nodedotjs", "Node.js"], ["postgresql", "PostgreSQL"], ["python", "Python"], ["django", "Django"]].map(([icon, label]) => <li key={label}><i className="ico" style={{ ["--u" as string]: `url(/icons/${icon}.svg)` }} /><span>{label}</span></li>)}
             <li><i className="ico" style={{ ["--u" as string]: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M2 5.6H14V2.8L21 7l-7 4.2V8.4H2Z'/%3E%3Cpath fill='%23000' d='M22 15.6H10v-2.8L3 17l7 4.2V18.4h12Z'/%3E%3C/svg%3E")` }} /><span>WebSocket</span></li>
-            {[ ["tailwindcss", "Tailwind"], ["git", "Git"], ["linux", "Linux"]].map(([icon, label]) => <li key={label}><i className="ico" style={{ ["--u" as string]: `url(https://cdn.simpleicons.org/${icon})` }} /><span>{label}</span></li>)}
+            {[ ["tailwindcss", "Tailwind"], ["git", "Git"], ["linux", "Linux"]].map(([icon, label]) => <li key={label}><i className="ico" style={{ ["--u" as string]: `url(/icons/${icon}.svg)` }} /><span>{label}</span></li>)}
           </ul>
         </section>
       </div>
