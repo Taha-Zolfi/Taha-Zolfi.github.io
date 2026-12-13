@@ -43,21 +43,6 @@ function compose(word: string) {
 }
 const titles = ["CREATIVITY", "BEYOND", "WORLD"].map(compose);
 
-const intro = {
-  fa: {
-    chapters: ["خلاقیتی", "فراتر", "از این جهان"],
-    next: ["بخش بعدی، فراتر", "بخش بعدی، از این جهان", "ورود به سایت"],
-    scroll: "اسکرول کنید", pause: "توقف", play: "پخش",
-    resumeMotion: "ادامهٔ حرکت", pauseMotion: "توقف حرکت",
-  },
-  en: {
-    chapters: ["Creativity", "Beyond", "The world"],
-    next: ["Continue to Beyond", "Continue to The World", "Enter portfolio"],
-    scroll: "Scroll to explore", pause: "Pause", play: "Play",
-    resumeMotion: "Resume motion", pauseMotion: "Pause motion",
-  },
-};
-
 const TAU = Math.PI * 2;
 const { abs, sin, cos, sqrt, exp, pow, max, min, log } = Math;
 const clamp = (x: number) => min(1, max(0, x));
@@ -277,7 +262,7 @@ function makeSky(g: CanvasRenderingContext2D) {
   };
 }
 
-function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number) => void) {
+function setupScene(root: HTMLElement) {
   const view = root.querySelector<HTMLElement>(".se-screen")!;
   const canvas = view.querySelector("canvas")!;
   const ctx = canvas.getContext("2d");
@@ -285,10 +270,6 @@ function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number
   const labels = Array.from(view.querySelectorAll<HTMLElement>(".se-title"));
   const glyphs = labels.map(label => Array.from(label.querySelectorAll("path")));
   const lifted = new Set<SVGPathElement>();
-  const stops = Array.from(view.querySelectorAll<HTMLButtonElement>(".se-chapter"));
-  const next = view.querySelector<HTMLButtonElement>(".se-next")!;
-  const cue = next.querySelector("span")!;
-  const toggle = view.querySelector<HTMLButtonElement>(".se-motion")!;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const events = new AbortController();
   const { signal } = events;
@@ -347,9 +328,6 @@ function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number
     const current = min(2, Math.round(p));
     if (active !== current) {
       active = current;
-      stops.forEach((button, i) => button.setAttribute("aria-current", String(i === active)));
-      cue.textContent = current === 2 ? copy.next[2] : copy.scroll;
-      next.setAttribute("aria-label", copy.next[current]);
       root.dataset.chapter = String(current);
     }
 
@@ -437,8 +415,6 @@ function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number
       delete root.dataset.enter;
     }
     root.dataset.still = String(still);
-    toggle.setAttribute("aria-label", still ? copy.resumeMotion : copy.pauseMotion);
-    toggle.querySelector("span")!.textContent = still ? copy.play : copy.pause;
     px = py = mx = my = 0;
     dirty = true;
     schedule();
@@ -464,9 +440,6 @@ function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number
       delete root.dataset.arrival;
     }
   }, { signal });
-  stops.forEach((button, index) => button.addEventListener("click", () => go(index), { signal }));
-  next.addEventListener("click", () => go(active+1), { signal });
-  toggle.addEventListener("click", () => setMotion(!still), { signal });
   media.addEventListener("change", () => setMotion(media.matches), { signal });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
@@ -513,7 +486,6 @@ function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number
       dirty = true;
       schedule();
     },
-    get paused() { return still; },
     destroy() {
       events.abort();
       visibility.disconnect();
@@ -535,7 +507,7 @@ function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number
 // Keep the original one-way handoff. Removing the spent scroll distance
 // puts #top at document zero, including for the footer's gateTop() fallback.
 // This needs no wheel interception, focus trap or permanent scroll listener.
-function mountIntro(root: HTMLElement, copy: typeof intro.fa) {
+function mountIntro(root: HTMLElement) {
   const view = root.querySelector<HTMLElement>(".se-screen")!;
   const destination = document.getElementById("top") ??
     document.querySelector<HTMLElement>(".digital-entity");
@@ -550,22 +522,22 @@ function mountIntro(root: HTMLElement, copy: typeof intro.fa) {
   const previous = history.scrollRestoration;
   if (!location.hash) history.scrollRestoration = "manual";
   root.hidden = false;
-  const scene = setupScene(root, copy, go);
+  const scene = setupScene(root);
   let closed = false;
   let start = 0, distance = 1, end = 0;
   const measure = new ResizeObserver(measureRange);
 
-  function finish(skipAhead: boolean) {
+  function finish() {
     if (!destination || closed) return;
     closed = true;
     const before = destination.getBoundingClientRect().top;
-    const transferFocus = skipAhead || root.contains(document.activeElement);
+    const transferFocus = root.contains(document.activeElement);
     events.abort();
     measure.disconnect();
     root.hidden = true;
     scene.destroy();
     const after = destination.getBoundingClientRect().top;
-    window.scrollBy({ top: after - (skipAhead ? 0 : before), behavior: "instant" });
+    window.scrollBy({ top: after - before, behavior: "instant" });
     if (transferFocus) {
       const firstLink = destination.querySelector<HTMLElement>("a[href],button");
       firstLink?.focus({ preventScroll: true });
@@ -584,22 +556,11 @@ function mountIntro(root: HTMLElement, copy: typeof intro.fa) {
     if (closed) return;
     const y = scrollY;
     if (destination && y >= end - .5) {
-      finish(false);
+      finish();
       return;
     }
     scene.seek((y - start) / distance * 2.15, snap);
   }
-  function go(chapter: number) {
-    if (chapter > 2 && destination && scene.paused) {
-      finish(true);
-      return;
-    }
-    window.scrollTo({
-      top: chapter > 2 && destination ? end : start + (chapter % 3) * distance / 2.15,
-      behavior: scene.paused ? "instant" : "smooth",
-    });
-  }
-
   window.addEventListener("scroll", () => sync(), { passive: true, signal });
   window.addEventListener("pageshow", () => sync(true), { signal });
   measure.observe(root);
@@ -615,13 +576,12 @@ function mountIntro(root: HTMLElement, copy: typeof intro.fa) {
 }
 
 export default function ScrollExperience({ fa }: { fa: boolean }) {
-  const copy = fa ? intro.fa : intro.en;
   const root = useRef<HTMLElement>(null);
   const ink = useId();
   preload(eclipse.src, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
   useEffect(() => {
-    if (root.current) return mountIntro(root.current, copy);
-  }, [copy]);
+    if (root.current) return mountIntro(root.current);
+  }, []);
 
   return (
     <section className="scroll-experience" ref={root} aria-label={fa ? "معرفی" : "Portfolio introduction"}>
@@ -649,7 +609,7 @@ export default function ScrollExperience({ fa }: { fa: boolean }) {
           <LanguageLink fa={fa} />
         </div>
 
-        <div className="se-caption" role="img" aria-label={copy.chapters.join(" ")}>
+        <div className="se-caption" role="img" aria-label={fa ? "خلاقیتی فراتر از این جهان" : "Creativity beyond the world"}>
           {fa ? (
             <>
               <span className="se-title" aria-hidden="true">خلاقیتی</span>
@@ -673,23 +633,6 @@ export default function ScrollExperience({ fa }: { fa: boolean }) {
               </svg>
             </span>
           ))}
-        </div>
-
-        <div className="se-foot">
-          <nav className="se-chapters" aria-label={fa ? "بخش‌های مقدمه" : "Intro chapters"}>
-            {copy.chapters.map((name, i) => (
-              <button type="button" className="se-chapter" key={name}
-                aria-label={name} aria-current={i === 0}>
-                0{i + 1}
-              </button>
-            ))}
-          </nav>
-          <button type="button" className="se-next" aria-label={copy.next[0]}>
-            <span>{copy.scroll}</span><i aria-hidden="true" />
-          </button>
-          <button type="button" className="se-motion" aria-label={copy.pauseMotion}>
-            <span>{copy.pause}</span><i aria-hidden="true" />
-          </button>
         </div>
       </div>
     </section>

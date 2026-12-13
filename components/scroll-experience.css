@@ -184,8 +184,7 @@
   color: #e6fff6;
 }
 
-.scroll-experience .se-head,
-.scroll-experience .se-foot {
+.scroll-experience .se-head {
   position: absolute;
   left: max(var(--se-gutter),env(safe-area-inset-left));
   right: max(var(--se-gutter),env(safe-area-inset-right));
@@ -199,11 +198,7 @@
   text-shadow: 0 1px 5px #010604;
 }
 .scroll-experience .se-head { top: max(var(--se-pad),env(safe-area-inset-top)); }
-.scroll-experience .se-foot { bottom: max(var(--se-pad),env(safe-area-inset-bottom)); }
-.scroll-experience:not([data-live]) .se-foot { display: none; }
-.scroll-experience .se-brand,
-.scroll-experience .se-chapters,
-.scroll-experience .se-foot button {
+.scroll-experience .se-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -211,146 +206,19 @@
 .scroll-experience .se-brand { font-size: 1.13em; letter-spacing: -.045em; font-weight: 600; }
 .scroll-experience .se-brand svg { width: clamp(39px, 3.2cqw, 62px); height: auto; }
 .scroll-experience .se-brand span { padding-inline-start: 15px; border-inline-start: 1px solid #e6fff640; }
-.scroll-experience .se-foot button {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0;
-  margin: 0;
-  font: inherit;
-  color: inherit;
-  text-shadow: inherit;
-  letter-spacing: inherit;
-  border: 0;
-  background: none;
-  text-decoration: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color .25s ease;
-}
-.scroll-experience :is(button,a):focus-visible {
-  outline: 2px solid var(--se-mint);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-.scroll-experience .se-motion i {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  border: 1px solid #edfff64a;
-  color: var(--se-ink);
-  font: 400 20px/1 system-ui,sans-serif;
-  transition: background .35s ease, color .35s ease, transform .55s var(--se-ease);
-}
-.scroll-experience .se-motion i::before {
-  content: "";
-  width: 7px;
-  height: 10px;
-  border-inline: 2px solid;
-}
-.scroll-experience[data-still="true"] .se-motion i::before {
-  width: 0;
-  height: 0;
-  margin-left: 2px;
-  border: 5px solid transparent;
-  border-left: 8px solid;
-  border-right: 0;
-}
-.scroll-experience .se-chapters { gap: 0; margin-left: -10px; }
-@media (max-width: 840px) {
-  .scroll-experience .se-foot .se-next { bottom: calc(100% + 16px); }
-}
-.scroll-experience .se-foot .se-chapter {
-  font: 500 12px/1 var(--font-mono, ui-monospace, monospace);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .04em;
-  justify-content: center;
-  gap: 0;
-  color: #a4b7b2;
-}
-.scroll-experience .se-chapter::after {
-  content: "";
-  width: clamp(24px, 4cqw, 80px);
-  height: 1px;
-  background: var(--se-mint);
-  margin: 0 6px 0 12px;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform .4s var(--se-ease);
-}
-.scroll-experience .se-chapter[aria-current="true"] { color: var(--se-mint); }
-.scroll-experience .se-chapter[aria-current="true"]::after {
-  transform: scaleX(1);
-}
-.scroll-experience .se-foot .se-next {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  flex-direction: column;
-  justify-content: center;
-  white-space: nowrap;
-  font: 500 clamp(10px,.77cqw,13px)/1.2 var(--font-mono,ui-monospace,monospace);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.scroll-experience .se-next i {
-  display: block;
-  position: relative;
-  width: 1px;
-  height: 22px;
-  background: linear-gradient(transparent, var(--se-mint) 62%);
-}
-.scroll-experience .se-next i::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  left: -3.5px;
-  bottom: 1px;
-  border: solid var(--se-mint);
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-}
-.scroll-experience[data-still="false"] .se-next i {
-  animation: se-fall 2.25s ease-in-out infinite;
-}
-@keyframes se-fall {
-  0%, 100% { transform: translateY(-2px); opacity: .58; }
-  55% { transform: translateY(4px); opacity: 1; }
-}
-
-@media (hover: hover) {
-  .scroll-experience .se-foot button:hover { color: var(--se-mint); }
-  .scroll-experience .se-motion:hover i {
-    background: var(--se-mint);
-    color: #030806;
-    border-color: transparent;
-  }
-}
 @container (aspect-ratio < 1) {
   .scroll-experience .se-title:first-child { width: 90cqw; aspect-ratio: 6.35; }
   .scroll-experience .se-title:nth-child(2) { width: 85cqw; aspect-ratio: 4.8; }
   .scroll-experience .se-title:last-child { width: 82cqw; aspect-ratio: 4.4; top: 39%; }
 }
 @container (width < 660px) {
-  .scroll-experience .se-chapter::after { width: 20px; margin: 0 3px 0 6px; }
-  .scroll-experience .se-foot .se-motion { gap: 8px; }
   .scroll-experience .se-brand { gap: 9px; }
   .scroll-experience .se-brand span { padding-inline-start: 9px; }
 }
 @container (height < 470px) {
   .scroll-experience .se-head { top: 10px; }
-  .scroll-experience .se-foot { bottom: 10px; }
-  .scroll-experience .se-foot .se-next { bottom: 0; }
-  .scroll-experience .se-chapter::after { width: 15px; margin-inline: 5px; }
   .scroll-experience .se-the { bottom: calc(100% + 9px); font-size: 11px; }
   .scroll-experience .se-title:last-child { top: 41%; }
-}
-@container (height < 470px) and (width < 690px) {
-  .scroll-experience .se-next span, .scroll-experience .se-motion span { display: none; }
-  .scroll-experience .se-chapter[aria-current="true"]::after { display: none; }
-  .scroll-experience .se-foot .se-chapter { min-width: 36px; }
 }
 @container (width < 360px) {
   .scroll-experience .se-brand span { display: none; }
@@ -358,7 +226,6 @@
 .scroll-experience[data-still="true"] :is(button, i, path, .se-track, .se-beacon, .se-caption, .se-art) { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .scroll-experience *, .scroll-experience *::after { transition: none !important; }
-  .scroll-experience .se-next i { animation: none; }
 }
 
 /* The last horizon recedes as the page comes forward. Both timelines
@@ -391,12 +258,3 @@
 }
 :lang(fa).scroll-experience .se-title:last-child { top: 42%; }
 .scroll-experience .se-title small { display: block; font-size: .29em; }
-.scroll-experience .se-chapters { direction: ltr; }
-
-:lang(fa).scroll-experience .se-foot .se-next { font-size: clamp(13px, 1cqw, 17px); }
-@container (width < 490px) {
-  .scroll-experience .se-foot .se-next { bottom: 56px; }
-}
-@container (width < 360px) {
-  .scroll-experience .se-foot .se-chapter { min-width: 36px; }
-}
