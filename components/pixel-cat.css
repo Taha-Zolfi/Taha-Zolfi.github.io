@@ -1,0 +1,78 @@
+/* ============================================================
+   PixelCat — site-wide roaming mascot overlay
+   The layer is pointer-events:none: the cat borrows elements,
+   it never blocks them. Click detection lives in PixelCat.tsx.
+   ============================================================ */
+
+.pixel-cat-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;         /* above every section / nav / overlay */
+  pointer-events: none;
+}
+
+.pixel-cat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.pixel-cat canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+  filter: drop-shadow(0 0 10px rgba(43, 255, 112, 0.16));
+}
+
+.pixel-cat canvas.purr {
+  animation: pc-purr 0.16s steps(2, end) infinite;
+}
+
+@keyframes pc-purr {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+.pixel-cat-bubble {
+  position: absolute;
+  transform: translate(-50%, -100%) scale(0);
+  transform-origin: 50% 100%;
+  background: rgba(4, 18, 10, 0.94);
+  color: #8ff2b8;
+  border: 3px solid #2bff70;
+  box-shadow: 0 0 18px rgba(43, 255, 112, 0.18);
+  padding: 5px 11px;
+  font-family: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: transform 0.12s steps(3, end);
+  pointer-events: none;
+}
+
+.pixel-cat-bubble.show {
+  transform: translate(-50%, -100%) scale(1);
+}
+
+html[data-theme="light"] .pixel-cat canvas {
+  filter: drop-shadow(0 0 8px rgba(12, 143, 63, 0.14));
+}
+
+html[data-theme="light"] .pixel-cat-bubble {
+  background: #ffffff;
+  color: #0b7a40;
+  border-color: #0c8f3f;
+  box-shadow: 0 0 14px rgba(12, 143, 63, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-cat canvas.purr { animation: none; }
+}
+
+@media print {
+  .pixel-cat-layer { display: none; }
+}

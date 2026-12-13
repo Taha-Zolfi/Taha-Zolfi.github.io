@@ -1,0 +1,57 @@
+/* ============================================================
+   TYPE TOKENS — the single source of truth for fonts
+   ------------------------------------------------------------
+   The --font-<face> names below are injected onto <html> by next/font
+   (see app/fonts.ts). Components never reference those directly; they
+   use the four semantic stacks here, so a face can be swapped in one
+   place without touching a single component stylesheet.
+
+     --font-hero     oversized hero words          → Clash Display
+     --font-display  every other heading           → Space Grotesk
+     --font-body     prose, buttons, nav, default  → Inter
+     --font-mono     labels, tags, metrics, code   → JetBrains Mono
+   ============================================================ */
+:root {
+  --font-hero:    var(--font-clash-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body:    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #010403;
+}
+
+/* Inter is the default for the whole document; the display faces are opted
+   into per element rather than inherited. */
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.next-page {
+  width: 100%;
+}
+
+.next-page > main {
+  width: 100%;
+}
+
+.digital-entity {
+  position: relative;
+  z-index: 20;
+  isolation: isolate;
+  min-height: 100svh;
+  background: var(--page-glow), var(--bg);
+  /* No will-change: nothing animates this wrapper, so it was promoting a
+     full-viewport layer (plus a clip-path layer) at page load for nothing. */
+}
+
+.digital-entity .grid {
+  position: absolute;
+  inset: 0;
+}
