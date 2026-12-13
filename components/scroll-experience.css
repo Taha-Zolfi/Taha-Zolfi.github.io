@@ -82,8 +82,8 @@
 /* The static composition is the default without JavaScript. If hydration
    itself fails, the CSS deadline leaves the lettering and Skip link usable. */
 @media (scripting: enabled) {
-  .scroll-experience:not([data-scene]) :is(.se-art, .se-words) { opacity: 0; }
-  .scroll-experience:not([data-live]) :is(.se-art, .se-words) {
+  .scroll-experience:not([data-scene]) :is(.se-art, .se-caption) { opacity: 0; }
+  .scroll-experience:not([data-live]) :is(.se-art, .se-caption) {
     animation: se-static 0s 2.5s forwards;
   }
   .scroll-experience:not([data-scene]) .se-screen {
@@ -102,10 +102,10 @@
     animation: se-launch .64s cubic-bezier(.32,.02,.35,1) forwards;
   }
   .scroll-experience[data-arrival] .se-art { animation: se-lit .54s .12s ease-out backwards; }
-  .scroll-experience[data-enter] .se-words {
+  .scroll-experience[data-enter] .se-caption {
     animation: se-focus .68s var(--se-ease) backwards;
   }
-  .scroll-experience[data-arrival] .se-words { animation-delay: .26s; }
+  .scroll-experience[data-arrival] .se-caption { animation-delay: .26s; }
 }
 @keyframes se-orbit { to { transform: rotate(1turn); } }
 @keyframes se-launch {
@@ -123,7 +123,7 @@
 .scroll-experience .se-art,
 .scroll-experience .se-art canvas,
 .scroll-experience .se-art::after,
-.scroll-experience .se-words {
+.scroll-experience .se-caption {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -157,7 +157,7 @@
 }
 
 /* Custom lettering shares one optical baseline across all viewports. */
-.scroll-experience .se-words { margin: 0; padding: 0; }
+.scroll-experience .se-caption { margin: 0; padding: 0; }
 .scroll-experience .se-title {
   position: absolute;
   left: 50%;
@@ -203,7 +203,6 @@
 .scroll-experience:not([data-live]) .se-foot { display: none; }
 .scroll-experience .se-brand,
 .scroll-experience .se-chapters,
-.scroll-experience .se-skip,
 .scroll-experience .se-foot button {
   display: inline-flex;
   align-items: center;
@@ -211,9 +210,8 @@
 }
 .scroll-experience .se-brand { font-size: 1.13em; letter-spacing: -.045em; font-weight: 600; }
 .scroll-experience .se-brand svg { width: clamp(39px, 3.2cqw, 62px); height: auto; }
-.scroll-experience .se-brand span { padding-left: 15px; border-left: 1px solid #e6fff640; }
-.scroll-experience .se-foot button,
-.scroll-experience .se-skip {
+.scroll-experience .se-brand span { padding-inline-start: 15px; border-inline-start: 1px solid #e6fff640; }
+.scroll-experience .se-foot button {
   min-height: 44px;
   min-width: 44px;
   padding: 0;
@@ -234,7 +232,6 @@
   outline-offset: 4px;
   border-radius: 6px;
 }
-.scroll-experience .se-skip i,
 .scroll-experience .se-motion i {
   display: grid;
   place-items: center;
@@ -324,14 +321,12 @@
 }
 
 @media (hover: hover) {
-  .scroll-experience .se-foot button:hover,
-  .scroll-experience .se-skip:hover { color: var(--se-mint); }
-  .scroll-experience :is(.se-skip,.se-motion):hover i {
+  .scroll-experience .se-foot button:hover { color: var(--se-mint); }
+  .scroll-experience .se-motion:hover i {
     background: var(--se-mint);
     color: #030806;
     border-color: transparent;
   }
-  .scroll-experience .se-skip:hover i { transform: rotate(45deg); }
 }
 @container (aspect-ratio < 1) {
   .scroll-experience .se-title:first-child { width: 90cqw; aspect-ratio: 6.35; }
@@ -341,8 +336,8 @@
 @container (width < 660px) {
   .scroll-experience .se-chapter::after { width: 20px; margin: 0 3px 0 6px; }
   .scroll-experience .se-foot .se-motion { gap: 8px; }
-  .scroll-experience .se-brand, .scroll-experience .se-skip { gap: 9px; }
-  .scroll-experience .se-brand span { padding-left: 9px; }
+  .scroll-experience .se-brand { gap: 9px; }
+  .scroll-experience .se-brand span { padding-inline-start: 9px; }
 }
 @container (height < 470px) {
   .scroll-experience .se-head { top: 10px; }
@@ -360,7 +355,7 @@
 @container (width < 360px) {
   .scroll-experience .se-brand span { display: none; }
 }
-.scroll-experience[data-still="true"] :is(button, i, path, .se-track, .se-beacon, .se-words, .se-art) { transition: none !important; animation: none !important; }
+.scroll-experience[data-still="true"] :is(button, i, path, .se-track, .se-beacon, .se-caption, .se-art) { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .scroll-experience *, .scroll-experience *::after { transition: none !important; }
   .scroll-experience .se-next i { animation: none; }
@@ -384,4 +379,24 @@
     @keyframes se-depart { to { opacity: .38; } }
     @keyframes se-arrive { from { opacity: .65; transform: translateY(28px); } }
   }
+}
+
+:lang(fa).scroll-experience .se-title {
+  width: max-content;
+  aspect-ratio: auto;
+  font: 900 min(28cqw, 39cqh)/1.22 var(--font-hero);
+  text-align: center;
+  white-space: nowrap;
+  color: #f4fcfa;
+}
+:lang(fa).scroll-experience .se-title:last-child { top: 42%; }
+.scroll-experience .se-title small { display: block; font-size: .29em; }
+.scroll-experience .se-chapters { direction: ltr; }
+
+:lang(fa).scroll-experience .se-foot .se-next { font-size: clamp(13px, 1cqw, 17px); }
+@container (width < 490px) {
+  .scroll-experience .se-foot .se-next { bottom: 56px; }
+}
+@container (width < 360px) {
+  .scroll-experience .se-foot .se-chapter { min-width: 36px; }
 }

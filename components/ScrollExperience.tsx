@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { LanguageLink } from "./LanguageLink";
 import { preload } from "react-dom";
 import eclipse from "./intro/eclipse.webp";
 import tunnel from "./intro/tunnel.webp";
@@ -41,6 +42,21 @@ function compose(word: string) {
   return { word, width, paths };
 }
 const titles = ["CREATIVITY", "BEYOND", "WORLD"].map(compose);
+
+const intro = {
+  fa: {
+    chapters: ["خلاقیتی", "فراتر", "از این جهان"],
+    next: ["بخش بعدی، فراتر", "بخش بعدی، از این جهان", "ورود به سایت"],
+    scroll: "اسکرول کنید", pause: "توقف", play: "پخش",
+    resumeMotion: "ادامهٔ حرکت", pauseMotion: "توقف حرکت",
+  },
+  en: {
+    chapters: ["Creativity", "Beyond", "The world"],
+    next: ["Continue to Beyond", "Continue to The World", "Enter portfolio"],
+    scroll: "Scroll to explore", pause: "Pause", play: "Play",
+    resumeMotion: "Resume motion", pauseMotion: "Pause motion",
+  },
+};
 
 const TAU = Math.PI * 2;
 const { abs, sin, cos, sqrt, exp, pow, max, min, log } = Math;
@@ -261,7 +277,7 @@ function makeSky(g: CanvasRenderingContext2D) {
   };
 }
 
-function setupScene(root: HTMLElement, go: (index: number) => void) {
+function setupScene(root: HTMLElement, copy: typeof intro.fa, go: (index: number) => void) {
   const view = root.querySelector<HTMLElement>(".se-screen")!;
   const canvas = view.querySelector("canvas")!;
   const ctx = canvas.getContext("2d");
@@ -332,8 +348,8 @@ function setupScene(root: HTMLElement, go: (index: number) => void) {
     if (active !== current) {
       active = current;
       stops.forEach((button, i) => button.setAttribute("aria-current", String(i === active)));
-      cue.textContent = current === 2 ? "Enter portfolio" : "Scroll to explore";
-      next.setAttribute("aria-label", ["Continue to Beyond", "Continue to The World", "Enter portfolio"][current]);
+      cue.textContent = current === 2 ? copy.next[2] : copy.scroll;
+      next.setAttribute("aria-label", copy.next[current]);
       root.dataset.chapter = String(current);
     }
 
@@ -421,8 +437,8 @@ function setupScene(root: HTMLElement, go: (index: number) => void) {
       delete root.dataset.enter;
     }
     root.dataset.still = String(still);
-    toggle.setAttribute("aria-label", still ? "Resume motion" : "Pause motion");
-    toggle.querySelector("span")!.textContent = still ? "Play" : "Pause";
+    toggle.setAttribute("aria-label", still ? copy.resumeMotion : copy.pauseMotion);
+    toggle.querySelector("span")!.textContent = still ? copy.play : copy.pause;
     px = py = mx = my = 0;
     dirty = true;
     schedule();
@@ -519,9 +535,8 @@ function setupScene(root: HTMLElement, go: (index: number) => void) {
 // Keep the original one-way handoff. Removing the spent scroll distance
 // puts #top at document zero, including for the footer's gateTop() fallback.
 // This needs no wheel interception, focus trap or permanent scroll listener.
-function mountIntro(root: HTMLElement) {
+function mountIntro(root: HTMLElement, copy: typeof intro.fa) {
   const view = root.querySelector<HTMLElement>(".se-screen")!;
-  const skip = root.querySelector<HTMLAnchorElement>(".se-skip")!;
   const destination = document.getElementById("top") ??
     document.querySelector<HTMLElement>(".digital-entity");
   const events = new AbortController();
@@ -535,7 +550,7 @@ function mountIntro(root: HTMLElement) {
   const previous = history.scrollRestoration;
   if (!location.hash) history.scrollRestoration = "manual";
   root.hidden = false;
-  const scene = setupScene(root, go);
+  const scene = setupScene(root, copy, go);
   let closed = false;
   let start = 0, distance = 1, end = 0;
   const measure = new ResizeObserver(measureRange);
@@ -585,12 +600,6 @@ function mountIntro(root: HTMLElement) {
     });
   }
 
-  skip.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (destination) finish(true);
-    else go(2);
-  }, { signal });
   window.addEventListener("scroll", () => sync(), { passive: true, signal });
   window.addEventListener("pageshow", () => sync(true), { signal });
   measure.observe(root);
@@ -605,16 +614,17 @@ function mountIntro(root: HTMLElement) {
   };
 }
 
-export default function ScrollExperience() {
+export default function ScrollExperience({ fa }: { fa: boolean }) {
+  const copy = fa ? intro.fa : intro.en;
   const root = useRef<HTMLElement>(null);
   const ink = useId();
   preload(eclipse.src, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
   useEffect(() => {
-    if (root.current) return mountIntro(root.current);
-  }, []);
+    if (root.current) return mountIntro(root.current, copy);
+  }, [copy]);
 
   return (
-    <section className="scroll-experience" ref={root} aria-label="Portfolio introduction">
+    <section className="scroll-experience" ref={root} aria-label={fa ? "معرفی" : "Portfolio introduction"}>
       <div className="se-screen">
         <div className="se-art" aria-hidden="true">
           <canvas />
@@ -634,15 +644,19 @@ export default function ScrollExperience() {
               <path d="M1 3h25v6h-9v20h-7V9H1zM29 3h23v5L37.5 23H52v6H28v-5L42.5 9H29z" />
               <path d="M54 23h6v6h-6z" fill="var(--se-mint)" />
             </svg>
-            <span>Taha Zolfi</span>
+            <span>{fa ? "طاها زلفی" : "Taha Zolfi"}</span>
           </div>
-          <a className="se-skip" href="#top">
-            Skip intro <i aria-hidden="true">↘</i>
-          </a>
+          <LanguageLink fa={fa} />
         </div>
 
-        <h1 className="se-words" aria-label="Creativity beyond the world" data-cat-perch="off">
-          {titles.map(({ word, width, paths }, index) => (
+        <div className="se-caption" role="img" aria-label={copy.chapters.join(" ")}>
+          {fa ? (
+            <>
+              <span className="se-title" aria-hidden="true">خلاقیتی</span>
+              <span className="se-title" aria-hidden="true">فراتر</span>
+              <span className="se-title" aria-hidden="true"><small>از این</small>جهان</span>
+            </>
+          ) : titles.map(({ word, width, paths }, index) => (
             <span className="se-title" key={word} aria-hidden="true">
               {index === 2 && <span className="se-the">The</span>}
               <svg viewBox={`0 -2 ${width} 104`} fillRule="evenodd" preserveAspectRatio="none">
@@ -659,22 +673,22 @@ export default function ScrollExperience() {
               </svg>
             </span>
           ))}
-        </h1>
+        </div>
 
         <div className="se-foot">
-          <nav className="se-chapters" aria-label="Intro chapters">
-            {["Creativity", "Beyond", "The world"].map((name, i) => (
+          <nav className="se-chapters" aria-label={fa ? "بخش‌های مقدمه" : "Intro chapters"}>
+            {copy.chapters.map((name, i) => (
               <button type="button" className="se-chapter" key={name}
                 aria-label={name} aria-current={i === 0}>
                 0{i + 1}
               </button>
             ))}
           </nav>
-          <button type="button" className="se-next" aria-label="Continue to Beyond">
-            <span>Scroll to explore</span><i aria-hidden="true" />
+          <button type="button" className="se-next" aria-label={copy.next[0]}>
+            <span>{copy.scroll}</span><i aria-hidden="true" />
           </button>
-          <button type="button" className="se-motion" aria-label="Pause motion">
-            <span>Pause</span><i aria-hidden="true" />
+          <button type="button" className="se-motion" aria-label={copy.pauseMotion}>
+            <span>{copy.pause}</span><i aria-hidden="true" />
           </button>
         </div>
       </div>

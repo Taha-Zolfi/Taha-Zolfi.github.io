@@ -7,14 +7,14 @@
  * NEXT_PUBLIC_SITE_URL at the real domain before shipping.
  */
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tahazolfi.dev").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://taha-zolfi.github.io").replace(/\/+$/, ""),
   name: "Taha Zolfi",
   legalName: "Taha Zolfi",
   tagline: "Full-stack developer building fast, scalable digital products.",
   description:
     "Taha Zolfi is a full-stack developer building fast, scalable web products — React, Next.js, TypeScript, WebGL and the performance work that keeps them at 60fps.",
   locale: "en_US",
-  /* Used for hreflang + OpenGraph locale; single-language site today. */
+  /* Used for hreflang + OpenGraph locale; English journal. */
   language: "en",
   email: "hello@tahazolfi.dev",
   twitter: "@tahazolfi",

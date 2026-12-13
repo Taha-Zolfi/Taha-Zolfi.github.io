@@ -51,8 +51,8 @@ function toIso(value: unknown, fallback: string): string {
   return Number.isNaN(date.getTime()) ? fallback : date.toISOString();
 }
 
-function buildPost(fileName: string): Post {
-  const raw = fs.readFileSync(path.join(CONTENT_DIR, fileName), "utf8");
+function buildPost(fileName: string, directory: string): Post {
+  const raw = fs.readFileSync(path.join(directory, fileName), "utf8");
   const { data, content } = matter(raw);
 
   const slug = String(data.slug ?? fileName.replace(/\.mdx?$/, ""));
@@ -88,30 +88,28 @@ function buildPost(fileName: string): Post {
   };
 }
 
-let cache: Post[] | null = null;
+const cache = new Map<string, Post[]>();
 
-function load(): Post[] {
-  if (cache) return cache;
-
-  if (!fs.existsSync(CONTENT_DIR)) {
-    cache = [];
-    return cache;
-  }
+function load(fa = false): Post[] {
+  const directory = fa ? path.join(CONTENT_DIR, "fa") : CONTENT_DIR;
+  const cached = cache.get(directory);
+  if (cached) return cached;
+  if (!fs.existsSync(directory)) return [];
 
   const posts = fs
-    .readdirSync(CONTENT_DIR)
+    .readdirSync(directory)
     .filter((file) => /\.mdx?$/.test(file))
-    .map(buildPost)
+    .map(file => buildPost(file, directory))
     .filter((post) => (process.env.NODE_ENV === "production" ? !post.draft : true))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
-  cache = posts;
+  cache.set(directory, posts);
   return posts;
 }
 
 /** All published posts, newest first. */
-export function getAllPosts(): Post[] {
-  return load();
+export function getAllPosts(fa = false): Post[] {
+  return load(fa);
 }
 
 /** Slugs for generateStaticParams — never returns drafts in production. */
@@ -119,8 +117,8 @@ export function getPostSlugs(): string[] {
   return load().map((post) => post.slug);
 }
 
-export function getPost(slug: string): Post | undefined {
-  return load().find((post) => post.slug === slug);
+export function getPost(slug: string, fa = false): Post | undefined {
+  return load(fa).find((post) => post.slug === slug);
 }
 
 /** Slim shape for cards — keeps the index payload small. */

@@ -25,7 +25,7 @@ export function GET(): Response {
 
   const items = posts
     .map((post) => {
-      const url = absoluteUrl(`/blog/${post.slug}`);
+      const url = absoluteUrl(`/en/blog/${post.slug}`);
       return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${url}</link>
@@ -42,7 +42,7 @@ ${post.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`).join("\
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(`${site.name} — ${blog.title}`)}</title>
-    <link>${absoluteUrl("/blog")}</link>
+    <link>${absoluteUrl("/en/blog")}</link>
     <description>${escapeXml(blog.description)}</description>
     <language>${site.language}</language>
     <lastBuildDate>${new Date(lastBuild).toUTCString()}</lastBuildDate>

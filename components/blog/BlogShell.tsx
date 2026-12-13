@@ -1,3 +1,4 @@
+import { JournalLanguage } from "./JournalLanguage";
 import Link from "next/link";
 
 import { blog as blogMeta, site } from "@/lib/blog/config";
@@ -5,8 +6,8 @@ import { ReadingProgress } from "./ReadingProgress";
 import "./blog.css";
 
 const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/blog", label: "Journal" },
+  { href: "/en/", label: "Home" },
+  { href: "/en/blog", label: "Journal" },
   { href: "/feed.xml", label: "RSS" },
 ];
 
@@ -34,7 +35,7 @@ export function BlogShell({
 
       <header className="topbar">
         <div className="shell topbar__inner">
-          <Link className="brand" href="/" aria-label={`${site.name} — home`}>
+          <Link className="brand" href="/en/" aria-label={`${site.name} — home`}>
             <span className="brand__dot" aria-hidden="true" />
             <span className="brand__name">{site.name}</span>
             <span className="brand__sub">{blogMeta.title} / Engineering notes</span>
@@ -46,12 +47,13 @@ export function BlogShell({
                 key={item.href}
                 className="topnav__link"
                 href={item.href}
-                aria-current={item.href === "/blog" ? "page" : undefined}
+                aria-current={item.href === "/en/blog" ? "page" : undefined}
                 data-optional={item.href === "/feed.xml" ? "true" : undefined}
               >
                 {item.label}
               </Link>
             ))}
+            <JournalLanguage />
             <a className="topnav__cta" href={`mailto:${site.email}`}>
               Let&apos;s talk
             </a>
@@ -64,7 +66,7 @@ export function BlogShell({
       <footer className="footer">
         <div className="shell footer__inner">
           <div>
-            <Link className="brand" href="/">
+            <Link className="brand" href="/en/">
               <span className="brand__dot" aria-hidden="true" />
               {site.name}
             </Link>
@@ -75,10 +77,10 @@ export function BlogShell({
             <p className="footer__title">Explore</p>
             <ul className="footer__list">
               <li>
-                <Link href="/">Home</Link>
+                <Link href="/en/">Home</Link>
               </li>
               <li>
-                <Link href="/blog">{blogMeta.title}</Link>
+                <Link href="/en/blog">{blogMeta.title}</Link>
               </li>
               <li>
                 <a href="/feed.xml">RSS feed</a>

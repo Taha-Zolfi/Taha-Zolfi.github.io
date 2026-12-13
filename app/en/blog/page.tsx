@@ -5,12 +5,12 @@ import { PostCard } from "@/components/blog/PostCard";
 import { absoluteUrl, blog, site } from "@/lib/blog/config";
 import { getAllPosts, getAllTags, toLink } from "@/lib/blog/posts";
 
-const INDEX_PATH = "/blog";
+const INDEX_PATH = "/en/blog";
 
 export const metadata: Metadata = {
   title: "Journal — Performance, WebGL & React notes",
   description: blog.description,
-  alternates: { canonical: INDEX_PATH },
+  alternates: { canonical: INDEX_PATH, languages: { fa: "/blog/", en: "/en/blog/" } },
   openGraph: {
     type: "website",
     url: INDEX_PATH,
@@ -49,10 +49,10 @@ export default function BlogIndexPage() {
     publisher: { "@id": `${site.url}/#person` },
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
-      "@id": absoluteUrl(`/blog/${post.slug}#article`),
+      "@id": absoluteUrl(`/en/blog/${post.slug}#article`),
       headline: post.title,
       description: post.description,
-      url: absoluteUrl(`/blog/${post.slug}`),
+      url: absoluteUrl(`/en/blog/${post.slug}`),
       datePublished: post.date,
       dateModified: post.updated,
       author: { "@id": `${site.url}/#person` },
@@ -67,7 +67,7 @@ export default function BlogIndexPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/en/") },
       { "@type": "ListItem", position: 2, name: blog.title, item: absoluteUrl(INDEX_PATH) },
     ],
   };

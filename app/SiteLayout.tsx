@@ -1,0 +1,107 @@
+import type { Metadata, Viewport } from "next";
+
+import { JsonLd } from "@/components/blog/JsonLd";
+import PixelCat from "@/components/PixelCat";
+import { fontVariables } from "./fonts";
+import { site } from "@/lib/blog/config";
+import "./globals.css";
+import "../components/scroll-experience.css";
+import "../components/digital-entity.css";
+import "../components/featured-projects.css";
+import "../components/portfolio-continuation.css";
+import "../components/pixel-cat.css";
+
+const personId = `${site.url}/#person`;
+
+/* Site-wide identity graph. Declared once here so every route — the
+   scroll experience included — resolves to the same author entity. */
+const identity = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": personId,
+    name: site.name,
+    url: site.url,
+    email: `mailto:${site.email}`,
+    jobTitle: "Full-Stack Developer",
+    description: site.description,
+    sameAs: [...site.social],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    url: site.url,
+    name: `${site.name} — Full-Stack Developer`,
+    description: site.description,
+    inLanguage: ["fa", "en"],
+    publisher: { "@id": personId },
+  },
+];
+
+export function metadataFor(fa: boolean): Metadata {
+  const title = fa ? "طاها زلفی | توسعه‌دهنده فول‌استک" : `${site.name} — Full-Stack Developer`;
+  const description = fa ? "نمونه‌کارها، مهارت‌ها و مسیر برنامه‌نویسی طاها زلفی، توسعه‌دهنده وب و نرم‌افزارهای تحت وب." : site.description;
+  const url = fa ? "/" : "/en/";
+  return {
+    // Every relative URL in the tree resolves against this, so canonicals,
+    // OG tags and the sitemap stay absolute across environments.
+    metadataBase: new URL(site.url),
+    title: {
+      default: title,
+      template: `%s | ${site.name}`,
+    },
+    description,
+    applicationName: site.name,
+    authors: [{ name: site.name, url: site.url }],
+    creator: site.name,
+    publisher: site.name,
+    category: "technology",
+    alternates: { canonical: url, languages: { fa: "/", en: "/en/" } },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    openGraph: {
+      type: "website",
+      url,
+      siteName: site.name,
+      title,
+      description,
+      locale: fa ? "fa_IR" : site.locale,
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: site.twitter,
+      creator: site.twitter,
+      title,
+      description,
+    },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#010403",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function SiteLayout({ children, fa }: { children: React.ReactNode; fa: boolean }) {
+  return (
+    <html lang={fa ? "fa" : "en"} dir={fa ? "rtl" : "ltr"} className={fontVariables}>
+      <body>
+        <JsonLd data={identity} />
+        {children}
+        <PixelCat fa={fa} />
+      </body>
+    </html>
+  );
+}

@@ -10,6 +10,7 @@ import { useEffect } from "react";
  */
 export function CodeEnhancer() {
   useEffect(() => {
+    const fa = document.documentElement.lang === "fa";
     const blocks = Array.from(document.querySelectorAll<HTMLElement>(".code-block"));
     const cleanups: (() => void)[] = [];
 
@@ -21,18 +22,18 @@ export function CodeEnhancer() {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "code-copy";
-      button.textContent = "Copy";
-      button.setAttribute("aria-label", "Copy code to clipboard");
+      button.textContent = fa ? "کپی" : "Copy";
+      button.setAttribute("aria-label", fa ? "کپی کد" : "Copy code to clipboard");
 
       const onClick = async () => {
         try {
           await navigator.clipboard.writeText(pre.innerText);
-          button.textContent = "Copied";
+          button.textContent = fa ? "کپی شد" : "Copied";
         } catch {
-          button.textContent = "Failed";
+          button.textContent = fa ? "خطا" : "Failed";
         }
         window.setTimeout(() => {
-          button.textContent = "Copy";
+          button.textContent = fa ? "کپی" : "Copy";
         }, 1600);
       };
 

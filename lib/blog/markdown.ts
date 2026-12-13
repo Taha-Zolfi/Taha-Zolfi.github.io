@@ -25,7 +25,7 @@ export function slugify(input: string): string {
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/['’"]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 72);
   return base || "section";
@@ -75,7 +75,7 @@ marked.use({
       const id = makeId(plain);
       const anchor =
         token.depth === 2 || token.depth === 3
-          ? `<a class="h-anchor" href="#${id}" aria-label="Permalink to ${plain}" tabindex="-1">#</a>`
+          ? `<a class="h-anchor" href="#${id}" aria-label="${/[آ-ی]/.test(plain) ? "پیوند به" : "Permalink to"} ${escapeHtml(plain)}" tabindex="-1">#</a>`
           : "";
       return `<h${token.depth} id="${id}" tabindex="-1">${inner}${anchor}</h${token.depth}>\n`;
     },

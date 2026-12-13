@@ -6,26 +6,30 @@ import { gateTop } from "@/lib/scrollGate";
 /* ---------------------------------------------------------------
    Content — copy lives here so the markup below stays declarative.
    --------------------------------------------------------------- */
-const STATS = [
-  { value: 8, suffix: "+", label: "Years programming", copy: "I started with Python at age eight." },
-  { value: 4, suffix: "+", label: "Major projects shipped", copy: "From the first sketch to production." },
-  { value: 200, suffix: "K+", label: "People reached", copy: "Through products I built for clients." },
-];
+function content(fa: boolean) {
+  const STATS = [
+    { value: 8, suffix: "+", label: fa ? "سال برنامه‌نویسی" : "Years programming", copy: fa ? "از هشت‌سالگی با پایتون شروع کردم." : "I started with Python at age eight." },
+    { value: 4, suffix: "+", label: fa ? "پروژهٔ بزرگ" : "Major projects shipped", copy: fa ? "از طرح اولیه تا انتشار." : "From the first sketch to production." },
+    { value: 200, suffix: fa ? " هزار+" : "K+", label: fa ? "مخاطب" : "People reached", copy: fa ? "از طریق محصولاتی که برای مشتریانم ساختم." : "Through products I built for clients." },
+  ];
 
-const FOCUS = [
-  { title: "Artificial intelligence", copy: "Models and agents that help people get work done." },
-  { title: "Machine learning", copy: "Finding patterns in how people use a product." },
-  { title: "Intelligent interfaces", copy: "Adapting the experience to each person." },
-];
+  const FOCUS = [
+    { title: fa ? "هوش مصنوعی" : "Artificial intelligence", copy: fa ? "مدل‌ها و عامل‌هایی که انجام کارها را آسان‌تر می‌کنند." : "Models and agents that help people get work done." },
+    { title: fa ? "یادگیری ماشین" : "Machine learning", copy: fa ? "پیدا کردن الگوها در نحوهٔ استفاده از محصول." : "Finding patterns in how people use a product." },
+    { title: fa ? "رابط‌های هوشمند" : "Intelligent interfaces", copy: fa ? "تجربه‌ای که با نیاز هر کاربر سازگار می‌شود." : "Adapting the experience to each person." },
+  ];
 
-const JOURNEY = [
-  { year: "2015", title: "First lines of code", copy: "At eight, I wrote my first program in Python." },
-  { year: "2019", title: "Discovering the web", copy: "HTML, CSS and JavaScript got me building for the browser." },
-  { year: "2022", title: "Going full-stack", copy: "I started designing and building entire applications." },
-  { year: "2023", title: "Shipping for clients", copy: "I took projects from an idea to a product people could use." },
-  { year: "2024", title: "SEO and growth", copy: "I learned how to help people find those products through search." },
-  { year: "Now", title: "Exploring AI", copy: "I’m building interfaces that learn from the people using them." },
-];
+  const JOURNEY = [
+    { year: "2015", title: fa ? "اولین خط‌های کد" : "First lines of code", copy: fa ? "در هشت‌سالگی اولین برنامه‌ام را با پایتون نوشتم." : "At eight, I wrote my first program in Python." },
+    { year: "2019", title: fa ? "آشنایی با وب" : "Discovering the web", copy: fa ? "با HTML، CSS و جاوااسکریپت ساختن صفحه‌های وب را شروع کردم." : "HTML, CSS and JavaScript got me building for the browser." },
+    { year: "2022", title: fa ? "توسعهٔ فول‌استک" : "Going full-stack", copy: fa ? "طراحی و توسعهٔ همهٔ بخش‌های یک برنامه را به عهده گرفتم." : "I started designing and building entire applications." },
+    { year: "2023", title: fa ? "کار برای مشتریان" : "Shipping for clients", copy: fa ? "ایده‌های مشتریان را به محصولاتی قابل استفاده تبدیل کردم." : "I took projects from an idea to a product people could use." },
+    { year: "2024", title: fa ? "سئو و رشد" : "SEO and growth", copy: fa ? "یاد گرفتم چطور کمک کنم کاربران از طریق جست‌وجو محصولات را پیدا کنند." : "I learned how to help people find those products through search." },
+    { year: fa ? "امروز" : "Now", title: fa ? "کاوش در هوش مصنوعی" : "Exploring AI", copy: fa ? "روی رابط‌هایی کار می‌کنم که از رفتار کاربران یاد می‌گیرند." : "I’m building interfaces that learn from the people using them." },
+  ];
+
+  return { STATS, FOCUS, JOURNEY };
+}
 
 function ArrowUpRight() {
   return <svg className="pc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
@@ -639,7 +643,8 @@ function OrbitDrawing() {
   );
 }
 
-export default function PortfolioContinuation() {
+export default function PortfolioContinuation({ fa }: { fa: boolean }) {
+  const { STATS, FOCUS, JOURNEY } = content(fa);
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useCortexField(canvasRef);
@@ -657,7 +662,7 @@ export default function PortfolioContinuation() {
     <div className="pc" ref={rootRef}>
       <section className="pc-impact" id="impact" aria-labelledby="impact-heading">
         <div className="pc-shell">
-          <h2 id="impact-heading" className="sr-only">Experience and impact</h2>
+          <h2 id="impact-heading" className="sr-only">{fa ? "تجربه و دستاوردها" : "Experience and impact"}</h2>
           <ul className="pc-stats">
             {STATS.map(stat => (
               <li className="pc-stat" data-cat-perch="off" key={stat.label}>
@@ -672,19 +677,19 @@ export default function PortfolioContinuation() {
 
       <section className="pc-evo pc-shell" id="intelligence" aria-labelledby="evo-heading">
         <div className="pc-evo__copy">
-          <p className="pc-kicker">Current focus</p>
-          <h2 id="evo-heading" data-cat-perch="off">Software<br />that learns<span className="pc-period" /></h2>
-          <p className="pc-intro">I’m exploring how a web app can learn from the way people use it and adapt to what they need next.</p>
+          <p className="pc-kicker">{fa ? "این روزها" : "Current focus"}</p>
+          <h2 id="evo-heading" data-cat-perch="off">{fa ? "نرم‌افزاری" : "Software"}<br />{fa ? "که یاد می‌گیرد" : "that learns"}<span className="pc-period" /></h2>
+          <p className="pc-intro">{fa ? "بررسی می‌کنم چطور یک برنامهٔ وب می‌تواند از رفتار کاربران یاد بگیرد و خودش را با نیازهای بعدی آن‌ها هماهنگ کند." : "I’m exploring how a web app can learn from the way people use it and adapt to what they need next."}</p>
         </div>
         <figure className="pc-evo__field">
           <div className="pc-cortex">
             <canvas ref={canvasRef} id="pc-cortex" className="pc-field__canvas" aria-hidden="true" />
           </div>
           <figcaption>
-            <span className="sr-only">An interactive model of a brain. Activate a cluster of connections with a tap or the button below.</span>
+            <span className="sr-only">{fa ? "مدل تعاملی مغز. با لمس مدل یا دکمهٔ زیر، گروهی از اتصال‌ها را فعال کنید." : "An interactive model of a brain. Activate a cluster of connections with a tap or the button below."}</span>
             <button type="button" data-cat-perch="off" className="pc-fire" aria-controls="pc-cortex">
               <svg viewBox="0 0 26 20" className="pc-ico" aria-hidden="true"><path d="M1 10h6l3-8 5 16 3-8h7" /></svg>
-              Send a pulse
+              {fa ? "ارسال پالس" : "Send a pulse"}
             </button>
           </figcaption>
         </figure>
@@ -704,8 +709,8 @@ export default function PortfolioContinuation() {
 
       <section className="pc-trajectory pc-shell" id="journey" aria-labelledby="journey-heading">
         <header>
-          <p className="pc-kicker">My journey</p>
-          <h2 id="journey-heading" data-cat-perch="off">From Python<br />to AI<span className="pc-period" /></h2>
+          <p className="pc-kicker">{fa ? "مسیر من" : "My journey"}</p>
+          <h2 id="journey-heading" data-cat-perch="off">{fa ? "از پایتون" : "From Python"}<br />{fa ? "تا هوش مصنوعی" : "to AI"}<span className="pc-period" /></h2>
           <OrbitDrawing />
         </header>
         <ol className="pc-path">
@@ -721,8 +726,8 @@ export default function PortfolioContinuation() {
       <section className="pc-contact" id="contact" aria-labelledby="contact-heading">
         <div className="pc-shell pc-contact__inner">
           <div className="pc-contact__copy">
-            <p className="pc-kicker"><i />Available for new projects</p>
-            <h2 id="contact-heading" data-cat-perch="off">Let’s talk<span className="pc-period" /></h2>
+            <p className="pc-kicker"><i />{fa ? "آمادهٔ همکاری در پروژه‌های جدید" : "Available for new projects"}</p>
+            <h2 id="contact-heading" data-cat-perch="off">{fa ? "گفت‌وگو کنیم" : "Let’s talk"}<span className="pc-period" /></h2>
             <a className="pc-mail" href="mailto:tahazolfi01@gmail.com">
               tahazolfi01@gmail.com <ArrowUpRight />
             </a>
@@ -747,9 +752,9 @@ export default function PortfolioContinuation() {
       </section>
 
       <footer className="pc-footer pc-shell">
-        <p>© {new Date().getFullYear()} Taha Zolfi. All rights reserved.</p>
-        <p>Designed &amp; built with Next.js</p>
-        <button type="button" data-cat-perch="off" onClick={backToTop}>Back to top<ArrowUp /></button>
+        <p>© {new Date().getFullYear()} {fa ? "طاها زلفی. همهٔ حقوق محفوظ است." : "Taha Zolfi. All rights reserved."}</p>
+        <p>{fa ? "طراحی و ساخت با Next.js" : "Designed & built with Next.js"}</p>
+        <button type="button" data-cat-perch="off" onClick={backToTop}>{fa ? "بازگشت به بالا" : "Back to top"}<ArrowUp /></button>
       </footer>
     </div>
   );

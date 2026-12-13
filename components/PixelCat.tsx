@@ -63,7 +63,7 @@ const PERCH_SEL =
 const MEOWS = ["meow!", "mrow?", "mew!", "purr…", "blip.", "nya!"];
 const PERCH_MEOWS = ["comfy.", "nice box.", "mine now.", "*sit*", "o7"];
 
-export default function PixelCat() {
+export default function PixelCat({ fa }: { fa: boolean }) {
   const moverRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
@@ -126,7 +126,7 @@ export default function PixelCat() {
 
     /* ---------- speech bubble + hearts ---------- */
     function meow(text?: string) {
-      bubble.textContent = text ?? pick(MEOWS);
+      bubble.textContent = text ?? pick(fa ? ["میو!", "میو؟", "خرخر…"] : MEOWS);
       bubble.style.left = `${x + cvW / 2 + facing * 22}px`;
       bubble.style.top = `${catTop() + 10}px`;
       bubble.classList.add("show");
@@ -183,7 +183,7 @@ export default function PixelCat() {
         perchEl = c.el;
         perchOffX = x - c.r.left;
         perchUntil = t + rnd(4, 8);
-        if (Math.random() < 0.4) meow(pick(PERCH_MEOWS));
+        if (Math.random() < 0.4) meow(pick(fa ? ["چه راحته!", "اینجا مال منه!"] : PERCH_MEOWS));
       });
     }
 
@@ -399,7 +399,7 @@ export default function PixelCat() {
           height={CELL_H}
           tabIndex={0}
           role="img"
-          aria-label="Pixel cat mascot. Press Enter to say hi."
+          aria-label={fa ? "برای سلام به گربه کلید اینتر را بزنید" : "Pixel cat mascot. Press Enter to say hi."}
         />
       </div>
       <div className="pixel-cat-bubble" ref={bubbleRef} aria-hidden="true" />

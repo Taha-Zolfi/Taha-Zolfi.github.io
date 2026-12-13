@@ -6,7 +6,7 @@ import { useState } from "react";
  * Share targets are plain links — they work without JavaScript and do
  * not load a third-party widget. Only "Copy link" needs the client.
  */
-export function ShareRow({ url, title }: { url: string; title: string }) {
+export function ShareRow({ url, title, fa = false }: { fa?: boolean; url: string; title: string }) {
   const [copied, setCopied] = useState(false);
 
   const encodedUrl = encodeURIComponent(url);
@@ -24,7 +24,7 @@ export function ShareRow({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="share">
-      <p className="share__label">Share</p>
+      <p className="share__label">{fa ? "اشتراک‌گذاری" : "Share"}</p>
       <div className="share__links">
         <a
           className="share__link"
@@ -51,7 +51,7 @@ export function ShareRow({ url, title }: { url: string; title: string }) {
           Hacker&nbsp;News
         </a>
         <button type="button" className="share__link" onClick={copy}>
-          {copied ? "Link copied" : "Copy link"}
+          {fa ? (copied ? "کپی شد" : "کپی پیوند") : (copied ? "Link copied" : "Copy link")}
         </button>
       </div>
     </div>

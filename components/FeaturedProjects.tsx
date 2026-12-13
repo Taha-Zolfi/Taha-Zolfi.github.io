@@ -12,64 +12,62 @@ type Project = {
   status: string;
 };
 
-const PROJECTS: Project[] = [
-  {
-    id: "funtec",
-    number: "01",
-    Artwork: SearchArtwork,
-    title: "funtec.ir",
-    url: "https://funtec.ir",
-    category: "Corporate platform",
-    description:
-      "I built Funtec’s corporate website from scratch and worked on technical SEO to bring it onto the first page of search results.",
-    tags: ["Next.js", "PostgreSQL", "SEO"],
-    outcome: "First page",
-    outcomeLabel: "search visibility",
-    status: "Live website",
-  },
-  {
-    id: "alishine",
-    number: "02",
-    Artwork: CoffeeArtwork,
-    title: "alishine.ir",
-    url: "https://alishine.ir",
-    category: "E-commerce platform",
-    description:
-      "A storefront for an Iranian coffee brand. I made it easier to find the right coffee, from a web search to the shop.",
-    tags: ["Next.js", "PostgreSQL", "SEO"],
-    outcome: "200K+",
-    outcomeLabel: "social audience",
-    status: "Live website",
-  },
-  {
-    id: "bam",
-    number: "03",
-    Artwork: CafeArtwork,
-    title: "Bam. Cafe",
-    url: null,
-    category: "Cafe management system",
-    description:
-      "Orders go from the counter tablet straight to the kitchen. A separate dashboard gives managers a view of the café’s daily operations.",
-    tags: ["Next.js", "WebSocket", "SQLite"],
-    outcome: "Real-time",
-    outcomeLabel: "order flow",
-    status: "Operating system",
-  },
-  {
-    id: "charkhonak",
-    number: "04",
-    Artwork: StudioArtwork,
-    title: "Charkhonak Studio",
-    url: null,
-    category: "Creative tooling",
-    description:
-      "I designed and built a visual editor where people can customize and manage interactive spin wheels.",
-    tags: ["Next.js", "PostgreSQL"],
-    outcome: "End-to-end",
-    outcomeLabel: "product creation",
-    status: "Product build",
-  },
-];
+function projects(fa: boolean): Project[] {
+  return [
+    {
+      id: "funtec",
+      number: "01",
+      Artwork: SearchArtwork,
+      title: "funtec.ir",
+      url: "https://funtec.ir",
+      category: fa ? "وب‌سایت شرکتی" : "Corporate platform",
+      description: fa ? "وب‌سایت شرکت فانتک را از صفر ساختم و با بهبود سئوی فنی، آن را به صفحهٔ اول نتایج جست‌وجو رساندم." : "I built Funtec’s corporate website from scratch and worked on technical SEO to bring it onto the first page of search results.",
+      tags: ["Next.js", "PostgreSQL", "SEO"],
+      outcome: fa ? "صفحهٔ اول" : "First page",
+      outcomeLabel: fa ? "نتایج جست‌وجو" : "search visibility",
+      status: fa ? "آنلاین" : "Live website",
+    },
+    {
+      id: "alishine",
+      number: "02",
+      Artwork: CoffeeArtwork,
+      title: "alishine.ir",
+      url: "https://alishine.ir",
+      category: fa ? "فروشگاه اینترنتی" : "E-commerce platform",
+      description: fa ? "برای یک برند ایرانی قهوه فروشگاهی ساختم تا مشتری‌ها از جست‌وجو در وب تا انتخاب قهوهٔ دلخواهشان مسیر ساده‌تری داشته باشند." : "A storefront for an Iranian coffee brand. I made it easier to find the right coffee, from a web search to the shop.",
+      tags: ["Next.js", "PostgreSQL", "SEO"],
+      outcome: fa ? "بیش از ۲۰۰ هزار" : "200K+",
+      outcomeLabel: fa ? "مخاطب در شبکه‌های اجتماعی" : "social audience",
+      status: fa ? "آنلاین" : "Live website",
+    },
+    {
+      id: "bam",
+      number: "03",
+      Artwork: CafeArtwork,
+      title: "Bam. Cafe",
+      url: null,
+      category: fa ? "سامانهٔ مدیریت کافه" : "Cafe management system",
+      description: fa ? "سفارش‌ها از تبلت صندوق مستقیم به آشپزخانه می‌رسند. مدیران هم در داشبوردی جداگانه عملکرد روزانهٔ کافه را می‌بینند." : "Orders go from the counter tablet straight to the kitchen. A separate dashboard gives managers a view of the café’s daily operations.",
+      tags: ["Next.js", "WebSocket", "SQLite"],
+      outcome: fa ? "آنلاین و لحظه‌ای" : "Real-time",
+      outcomeLabel: fa ? "از صندوق تا آشپزخانه" : "order flow",
+      status: fa ? "در حال استفاده" : "Operating system",
+    },
+    {
+      id: "charkhonak",
+      number: "04",
+      Artwork: StudioArtwork,
+      title: "Charkhonak Studio",
+      url: null,
+      category: fa ? "ابزار طراحی" : "Creative tooling",
+      description: fa ? "یک ویرایشگر بصری طراحی کردم و ساختم تا کاربران بتوانند گردونه‌های شانس تعاملی را شخصی‌سازی و مدیریت کنند." : "I designed and built a visual editor where people can customize and manage interactive spin wheels.",
+      tags: ["Next.js", "PostgreSQL"],
+      outcome: fa ? "از ایده تا اجرا" : "End-to-end",
+      outcomeLabel: fa ? "طراحی و توسعهٔ محصول" : "product creation",
+      status: fa ? "ساخت محصول" : "Product build",
+    },
+  ];
+}
 
 // Illustrations describe the products. All four are static server-rendered SVGs.
 function SearchArtwork() {
@@ -335,7 +333,7 @@ function ExternalIcon() {
   );
 }
 
-function ProjectSpread({ project }: { project: Project }) {
+function ProjectSpread({ project, fa }: { project: Project; fa: boolean }) {
   const { Artwork, url, title } = project;
   const link = url ? { href: url, target: "_blank", rel: "noopener noreferrer" } : null;
 
@@ -343,7 +341,7 @@ function ProjectSpread({ project }: { project: Project }) {
     <article className="fp__project" data-project={project.id} data-cat-perch="off" aria-labelledby={project.id}>
       <div className="fp__cover">
         {link ? (
-          <a {...link} aria-label={`Open ${title} website`} tabIndex={-1}><Artwork /></a>
+          <a {...link} aria-label={fa ? `باز کردن سایت ${title}` : `Open ${title} website`} tabIndex={-1}><Artwork /></a>
         ) : <Artwork />}
       </div>
       <div className="fp__body">
@@ -352,14 +350,14 @@ function ProjectSpread({ project }: { project: Project }) {
           {link ? <a {...link}>{title}</a> : title}
         </h3>
         <p className="fp__description">{project.description}</p>
-        <ul className="fp__tags" aria-label="Technologies">
+        <ul className="fp__tags" aria-label={fa ? "فناوری‌ها" : "Technologies"}>
           {project.tags.map(tag => <li key={tag}>{tag}</li>)}
         </ul>
         <div className="fp__outcome">
           <p><strong>{project.outcome}</strong> {project.outcomeLabel}</p>
           {link ? (
-            <a {...link} aria-label={`Visit ${title}`} className="fp__visit">
-              View project <ExternalIcon />
+            <a {...link} aria-label={fa ? `مشاهدهٔ ${title}` : `Visit ${title}`} className="fp__visit">
+              {fa ? "دیدن پروژه" : "View project"} <ExternalIcon />
             </a>
           ) : <span>{project.status}</span>}
         </div>
@@ -368,12 +366,12 @@ function ProjectSpread({ project }: { project: Project }) {
   );
 }
 
-export default function FeaturedProjects() {
+export default function FeaturedProjects({ fa }: { fa: boolean }) {
   return (
     <section className="fp" id="projects" aria-labelledby="fp-heading">
       <div className="fp__inner">
         <header className="fp__header">
-          <h2 id="fp-heading" data-cat-perch="off">Selected work<span aria-hidden="true" /></h2>
+          <h2 id="fp-heading" data-cat-perch="off">{fa ? "پروژه‌های منتخب" : "Selected work"}<span aria-hidden="true" /></h2>
           <div className="fp__flight" aria-hidden="true">
             <svg viewBox="0 0 284 128" fill="none">
               <path d="M278 2C245 78 149 121 148 60C147 21 194 23 170 67C147 107 95 97 27 77"
@@ -383,12 +381,12 @@ export default function FeaturedProjects() {
             <div data-entity-host=""><i /></div>
           </div>
           <a className="fp__github" href="https://github.com/tahazolfi" target="_blank" rel="noopener noreferrer">
-            More on GitHub <ExternalIcon />
+            {fa ? "پروژه‌های بیشتر در گیت‌هاب" : "More on GitHub"} <ExternalIcon />
           </a>
         </header>
         <ol className="fp__list">
-          {PROJECTS.map(project => (
-            <li key={project.id}><ProjectSpread project={project} /></li>
+          {projects(fa).map(project => (
+            <li key={project.id}><ProjectSpread fa={fa} project={project} /></li>
           ))}
         </ol>
       </div>

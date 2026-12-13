@@ -211,3 +211,17 @@ html:has(.blog) body::-webkit-scrollbar-thumb { background: rgba(43,255,112,.28)
 .blog .diagram-figure figcaption, .blog .prose figcaption { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--blog-line); color: var(--blog-faint); font-family: var(--font-mono); font-size: .64rem; line-height: 1.6; letter-spacing: .05em; }
 
 /* STYLE_CONTINUES */
+
+.blog:lang(fa) :is(h1,h2,h3) { line-height: 1.45; font-weight: 900; }
+.blog:lang(fa) :is(.code-block, code, .diagram, .card__cover) { direction: ltr; unicode-bidi: isolate; }
+.blog:lang(fa) code { font-family: ui-monospace, monospace; }
+.blog:lang(fa) .prose :is(ul,ol) { padding-inline: 1.35rem 0; }
+.blog:lang(fa) .prose { overflow-wrap: anywhere; line-height: 2; }
+.blog:lang(fa) .layout > div { min-width: 0; }
+.blog:lang(fa) .card__arrow { transform: scaleX(-1); }
+@media (max-width: 560px) {
+  .blog .topnav .topnav__cta, .blog .topnav [data-optional="true"] { display: none; }
+  .blog .topbar__inner { gap: .4rem; }
+  .blog .topnav__link { padding-inline: .4rem; }
+}
+.blog:lang(fa) .diagram text { direction: rtl; text-anchor: end; }

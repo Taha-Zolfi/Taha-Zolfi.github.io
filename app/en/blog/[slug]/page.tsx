@@ -28,7 +28,7 @@ export async function generateMetadata({
   const post = getPost(slug);
   if (!post) return { title: "Not found" };
 
-  const url = `/blog/${post.slug}`;
+  const url = `/en/blog/${post.slug}`;
 
   return {
     title: post.title,
@@ -37,7 +37,7 @@ export async function generateMetadata({
     authors: [{ name: site.name, url: site.url }],
     creator: site.name,
     category: post.category,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: { fa: `/blog/${slug}/`, en: url } },
     robots: { index: true, follow: true },
     openGraph: {
       type: "article",
@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   if (!post) notFound();
 
   const { prev, next } = getAdjacentPosts(post.slug);
-  const url = absoluteUrl(`/blog/${post.slug}`);
+  const url = absoluteUrl(`/en/blog/${post.slug}`);
   const personId = `${site.url}/#person`;
   const articleId = `${url}#article`;
 
@@ -75,7 +75,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": articleId,
-    isPartOf: { "@id": absoluteUrl("/blog#blog") },
+    isPartOf: { "@id": absoluteUrl("/en/blog#blog") },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: post.title,
     name: post.title,
@@ -93,7 +93,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     publisher: { "@id": personId },
     image: {
       "@type": "ImageObject",
-      url: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+      url: absoluteUrl(`/en/blog/${post.slug}/opengraph-image`),
       width: 1200,
       height: 630,
     },
@@ -103,8 +103,8 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: blog.title, item: absoluteUrl("/blog") },
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/en/") },
+      { "@type": "ListItem", position: 2, name: blog.title, item: absoluteUrl("/en/blog") },
       { "@type": "ListItem", position: 3, name: post.title, item: url },
     ],
   };
@@ -134,11 +134,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       <nav className="shell crumbs" aria-label="Breadcrumb">
         <ol>
           <li>
-            <Link href="/">Home</Link>
+            <Link href="/en/">Home</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href="/blog">{blog.title}</Link>
+            <Link href="/en/blog">{blog.title}</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page">{post.title}</li>
@@ -263,27 +263,27 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           <div className="section__head">
             <h2 id="next-heading">Keep reading</h2>
             <p className="section__note">
-              <Link href="/blog">All articles</Link>
+              <Link href="/en/blog">All articles</Link>
             </p>
           </div>
 
           <div className="nextup">
             {prev ? (
-              <Link className="nextup__card" href={`/blog/${prev.slug}`}>
+              <Link className="nextup__card" href={`/en/blog/${prev.slug}`}>
                 <span className="nextup__dir">← Newer</span>
                 <span className="nextup__title">{prev.title}</span>
                 <span className="card__meta">{prev.readingMinutes} min read</span>
               </Link>
             ) : null}
             {next ? (
-              <Link className="nextup__card" href={`/blog/${next.slug}`}>
+              <Link className="nextup__card" href={`/en/blog/${next.slug}`}>
                 <span className="nextup__dir">Older →</span>
                 <span className="nextup__title">{next.title}</span>
                 <span className="card__meta">{next.readingMinutes} min read</span>
               </Link>
             ) : null}
             {!prev && !next ? (
-              <Link className="nextup__card" href="/blog">
+              <Link className="nextup__card" href="/en/blog">
                 <span className="nextup__dir">Journal</span>
                 <span className="nextup__title">Back to all articles</span>
                 <span className="card__meta">{blog.description}</span>
@@ -306,7 +306,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 </p>
               </div>
               <div className="band__actions">
-                <Link className="btn btn--solid" href="/">
+                <Link className="btn btn--solid" href="/en/">
                   View the site
                 </Link>
                 <a className="btn" href="/feed.xml">

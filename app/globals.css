@@ -1,21 +1,8 @@
-/* ============================================================
-   TYPE TOKENS — the single source of truth for fonts
-   ------------------------------------------------------------
-   The --font-<face> names below are injected onto <html> by next/font
-   (see app/fonts.ts). Components never reference those directly; they
-   use the four semantic stacks here, so a face can be swapped in one
-   place without touching a single component stylesheet.
-
-     --font-hero     oversized hero words          → Clash Display
-     --font-display  every other heading           → Space Grotesk
-     --font-body     prose, buttons, nav, default  → Inter
-     --font-mono     labels, tags, metrics, code   → JetBrains Mono
-   ============================================================ */
 :root {
-  --font-hero:    var(--font-clash-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body:    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono:    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-body: var(--font-yekan), Tahoma, sans-serif;
+  --font-display: var(--font-body);
+  --font-hero: var(--font-clash-display), var(--font-body);
+  --font-mono: ui-monospace, monospace;
 }
 
 html,
@@ -25,8 +12,6 @@ body {
   background: #010403;
 }
 
-/* Inter is the default for the whole document; the display faces are opted
-   into per element rather than inherited. */
 body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -54,4 +39,35 @@ body {
 .digital-entity .grid {
   position: absolute;
   inset: 0;
+}
+
+html:lang(fa) {
+  --font-hero: var(--font-body);
+  --font-mono: var(--font-body);
+}
+html:lang(fa) body :is(.next-page, .blog) * { letter-spacing: normal; }
+html:lang(fa) .next-page :is(h1, h2, h3) { line-height: 1.35; font-weight: 900; }
+html:lang(fa) .next-page :is(.lede, .fp__description, .pc-intro) { line-height: 1.9; }
+html:lang(fa) .fp__cover, .pc-contact__links a, .pc-mail { direction: ltr; }
+html:lang(fa) .pc-stat > div { direction: ltr; text-align: right; }
+html:lang(fa) .pc-stat:last-child > div { font-size: min(5.8vw, 94px); }
+@media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
+  html:lang(fa) .pc-stat:last-child > div { font-size: min(9vw, 70px); }
+}
+.language-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding-inline: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 999px;
+  font: 700 14px var(--font-yekan), sans-serif;
+  text-decoration: none;
+  color: inherit;
+}
+.language-link:hover { border-color: currentColor; }
+
+@media (max-width: 470px) {
+  .digital-entity .topbar .btn { display: none; }
 }

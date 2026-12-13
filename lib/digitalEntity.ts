@@ -811,7 +811,9 @@ export function initDigitalEntity(root: HTMLElement) {
   function setTheme(mode) {
     theme = mode;
     document.documentElement.setAttribute('data-theme', mode);
-    themeBtn.setAttribute('aria-label', `Switch to ${mode === 'light' ? 'dark' : 'light'} theme`);
+    themeBtn.setAttribute('aria-label', document.documentElement.lang === 'fa'
+      ? (mode === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن')
+      : `Switch to ${mode === 'light' ? 'dark' : 'light'} theme`);
     try { localStorage.setItem('tz-theme', mode); } catch {}
     entity?.applyTheme(mode);
   }
@@ -821,7 +823,9 @@ export function initDigitalEntity(root: HTMLElement) {
   function setOpen(open) {
     nav.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.setAttribute('aria-label', document.documentElement.lang === 'fa'
+      ? (open ? 'بستن منو' : 'باز کردن منو')
+      : open ? 'Close menu' : 'Open menu');
     if (open) nav.querySelector('.nav__link')?.focus({ preventScroll: true });
   }
   const links = [...nav.querySelectorAll('.nav__link')];

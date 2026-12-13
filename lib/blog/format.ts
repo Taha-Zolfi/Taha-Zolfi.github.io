@@ -19,7 +19,8 @@ const longFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, fa = false): string {
+  if (fa) return new Date(iso).toLocaleDateString("fa-IR", { dateStyle: "long", timeZone: "UTC" });
   return dateFormatter.format(new Date(iso));
 }
 

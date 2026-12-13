@@ -12,9 +12,11 @@ export type TocEntry = { id: string; text: string; level: 2 | 3 };
  */
 export function TableOfContents({
   items,
+  fa = false,
   variant = "rail",
 }: {
   items: TocEntry[];
+  fa?: boolean;
   variant?: "rail" | "inline";
 }) {
   const [active, setActive] = useState<string>(items[0]?.id ?? "");
@@ -66,7 +68,7 @@ export function TableOfContents({
     return (
       <details className="toc toc--inline" open>
         <summary>
-          <p className="toc__title">On this page · {items.length} sections</p>
+          <p className="toc__title">{fa ? "در این مقاله" : "On this page"} · {items.length} {fa ? "بخش" : "sections"}</p>
           <span className="eyebrow" aria-hidden="true">
             +
           </span>
@@ -77,10 +79,10 @@ export function TableOfContents({
   }
 
   return (
-    <nav className="toc" aria-label="Table of contents">
-      <p className="toc__title">On this page</p>
+    <nav className="toc" aria-label={fa ? "فهرست مطالب" : "Table of contents"}>
+      <p className="toc__title">{fa ? "در این مقاله" : "On this page"}</p>
       {list}
-      <p className="toc__meter">{items.length} sections</p>
+      <p className="toc__meter">{items.length} {fa ? "بخش" : "sections"}</p>
     </nav>
   );
 }
