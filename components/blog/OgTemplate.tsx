@@ -94,7 +94,7 @@ export function OgTemplate({
         }}
       >
         <div style={{ display: "flex" }}>{meta}</div>
-        <div style={{ display: "flex", color: "#2bff70" }}>tahazolfi.dev</div>
+        <div style={{ display: "flex", color: "#2bff70" }}>taha-zolfi.github.io</div>
       </div>
     </div>
   );

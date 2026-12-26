@@ -1,0 +1,30 @@
+.work-fa {
+  max-width: 1080px;
+  margin: auto;
+  padding: 0 6vw;
+  color: var(--ink);
+  font: 400 clamp(1rem, .9rem + .35vw, 1.2rem)/2 var(--font-body);
+}
+.work-fa :is(nav,.work-links) { display:flex; flex-wrap:wrap; gap: .5rem 1.5rem; align-items:center; font-size:1rem }
+.work-fa nav { padding-block: 1.3rem; border-bottom: 1px solid var(--line) }
+.work-fa nav a:first-child { margin-inline-end:auto; font-weight:900; color:var(--ink) }
+.work-fa a { color:var(--accent); text-underline-offset:.32em; text-decoration-thickness:1px }
+.work-fa :is(nav,h2) a { text-decoration:none }
+.work-fa h2 a { color:inherit }
+.work-fa a:hover { color:white; text-decoration:underline }
+.work-fa a:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+.work-fa :is(header,section,footer) { padding-block:clamp(2rem,4vw,4rem); border-bottom:1px solid var(--line) }
+.work-fa :is(h1,h2) { font-weight:900; line-height:1.55; margin:.5em 0; text-wrap:balance }
+.work-fa h1 { font-size:clamp(2rem,4vw,3.8rem) }
+.work-fa h2 { font-size:clamp(1.4rem,2.4vw,2rem) }
+.work-fa p { max-width: 44rem; margin:.9em 0; color:#c3d6cc }
+.work-fa :is(span,bdi) { color: var(--accent); font-size:.94rem }
+.work-fa bdi { font-family: var(--font-space-grotesk), sans-serif }
+.work-fa ul { padding-inline-start:1.25rem }
+.work-fa li::marker { color:var(--accent) }
+.work-hero { display:grid; grid-template-columns: 1.3fr 1fr; gap:5%; align-items:center }
+.work-art :is(svg,img) { width:100%; height:auto; display:block; border-radius:14px }
+@media(max-width:800px) {
+  .work-hero { grid-template-columns:1fr; gap:1.5rem }
+  .work-fa nav { gap:.8rem; font-size:.88rem }
+}

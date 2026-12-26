@@ -21,6 +21,8 @@ const identity = [
     "@type": "Person",
     "@id": personId,
     name: site.name,
+    alternateName: "طاها زلفی",
+    knowsAbout: ["React", "Next.js", "TypeScript", "PostgreSQL", "Technical SEO", "طراحی رابط کاربری"],
     url: site.url,
     email: `mailto:${site.email}`,
     jobTitle: "Full-Stack Developer",
@@ -40,8 +42,8 @@ const identity = [
 ];
 
 export function metadataFor(fa: boolean): Metadata {
-  const title = fa ? "طاها زلفی | توسعه‌دهنده فول‌استک" : `${site.name} — Full-Stack Developer`;
-  const description = fa ? "من طاها زلفی‌ام، توسعه‌دهندهٔ فول‌استک. اینجا می‌تونی پروژه‌هام رو ببینی و دربارهٔ طراحی رابط کاربری، سرعت سایت و برنامه‌نویسی وب بخونی." : site.description;
+  const title = fa ? "طاها زلفی | برنامه‌نویس فول‌استک و توسعه‌دهنده وب" : `${site.name} — Full-Stack Developer`;
+  const description = fa ? "نمونه‌کارهای طاها زلفی در طراحی و توسعهٔ وب با React و Next.js، از فروشگاه اینترنتی تا سامانهٔ سفارش‌گیری کافه. تجربهٔ کاری، یادداشت‌های فنی و راه‌های ارتباط." : site.description;
   const url = fa ? "/" : "/en/";
   return {
     // Every relative URL in the tree resolves against this, so canonicals,
@@ -53,7 +55,7 @@ export function metadataFor(fa: boolean): Metadata {
     },
     description,
     applicationName: site.name,
-    authors: [{ name: site.name, url: site.url }],
+    authors: [{ name: fa ? "طاها زلفی" : site.name, url: site.url }],
     creator: site.name,
     publisher: site.name,
     category: "technology",

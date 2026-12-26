@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { absoluteUrl } from "@/lib/blog/config";
+import { studies } from "@/lib/work";
 import { getAllPosts } from "@/lib/blog/posts";
 
 /**
@@ -9,11 +10,11 @@ import { getAllPosts } from "@/lib/blog/posts";
  * own lastmod so crawlers can tell what actually changed.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/en"].flatMap(prefix => {
+  const entries = ["", "/en"].flatMap(prefix => {
     const posts = getAllPosts(prefix === "");
     const lastModified = posts.map(post => post.updated).sort().at(-1);
     return [
-      { url: absoluteUrl(prefix + "/"), lastModified, priority: 1 },
+      { url: absoluteUrl(prefix + "/"), priority: 1 },
       { url: absoluteUrl(prefix + "/blog/"), lastModified, priority: 0.9 },
       ...posts.map(post => ({
         url: absoluteUrl(`${prefix}/blog/${post.slug}/`),
@@ -22,5 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ];
   });
+  return [
+    ...entries,
+    { url: absoluteUrl("/work/") },
+    ...studies.map(({ slug }) => ({ url: absoluteUrl(`/work/${slug}/`) })),
+  ];
 }
 export const dynamic = "force-static";

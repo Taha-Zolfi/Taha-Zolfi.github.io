@@ -11,7 +11,7 @@ type Project = {
   status: string;
 };
 
-function projects(fa: boolean): Project[] {
+export function projects(fa: boolean): Project[] {
   return [
     {
       id: "maya",
@@ -386,7 +386,9 @@ function ProjectSpread({ project, fa, index }: { project: Project; fa: boolean; 
         </ul>
         <div className="fp__outcome">
           <p><strong>{project.outcome}</strong> {project.outcomeLabel}</p>
-          {link ? (
+          {fa ? (
+            <a className="fp__visit" href={`/work/${project.id}/`} aria-label={`شرح پروژهٔ ${title}`}>شرح پروژه</a>
+          ) : link ? (
             <a {...link} aria-label={fa ? `مشاهدهٔ ${title}` : `Visit ${title}`} className="fp__visit">
               {fa ? "دیدن پروژه" : "View project"} <ExternalIcon />
             </a>
@@ -402,7 +404,7 @@ export default function FeaturedProjects({ fa }: { fa: boolean }) {
     <section className="fp" id="projects" aria-labelledby="fp-heading">
       <div className="fp__inner">
         <header className="fp__header">
-          <h2 id="fp-heading" data-cat-perch="off">{fa ? "پروژه‌هام" : "Selected work"}<span aria-hidden="true" /></h2>
+          <h2 id="fp-heading" data-cat-perch="off">{fa ? "پروژه‌های منتخب" : "Selected work"}<span aria-hidden="true" /></h2>
           <div className="fp__flight" aria-hidden="true">
             <svg viewBox="0 0 284 128" fill="none">
               <path d="M278 2C245 78 149 121 148 60C147 21 194 23 170 67C147 107 95 97 27 77"
@@ -411,8 +413,8 @@ export default function FeaturedProjects({ fa }: { fa: boolean }) {
             </svg>
             <div data-entity-host=""><i /></div>
           </div>
-          <a className="fp__github" href="https://github.com/Taha-Zolfi" target="_blank" rel="noopener noreferrer">
-            {fa ? "بقیهٔ پروژه‌ها در گیت‌هاب" : "More on GitHub"} <ExternalIcon />
+          <a className="fp__github" href={fa ? "/work/" : "https://github.com/Taha-Zolfi"} target={fa ? undefined : "_blank"} rel="noopener noreferrer">
+            {fa ? "نمونه‌کارها و تجربهٔ کاری" : "More on GitHub"} <ExternalIcon />
           </a>
         </header>
         <ol className="fp__list">

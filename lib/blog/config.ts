@@ -16,7 +16,7 @@ export const site = {
   locale: "en_US",
   /* Used for hreflang + OpenGraph locale; English journal. */
   language: "en",
-  email: "hello@tahazolfi.dev",
+  email: "tahazolfi01@gmail.com",
   twitter: "@tahazolfi",
   social: [
     "https://github.com/Taha-Zolfi",
@@ -27,7 +27,7 @@ export const site = {
 
 export const author = {
   name: "Taha Zolfi",
-  url: `${site.url}/about`,
+  url: `${site.url}/#top`,
   jobTitle: "Full-Stack Developer",
   description:
     "Full-stack developer specialising in React, Next.js and real-time WebGL interfaces, with a focus on runtime performance and Core Web Vitals.",
