@@ -20,8 +20,8 @@ function projects(fa: boolean): Project[] {
       url: null,
       category: fa ? "فروشگاه اشتراک هوش مصنوعی" : "AI subscriptions",
       description: fa
-        ? "مایا فروشگاه اشتراک ابزارهای هوش مصنوعیه. من روی ورود، راهنمای شروع و جزئیات صفحهٔ چت کار کردم، حتی روی اینکه پیام‌ها چطور ظاهر بشن."
-        : "Maya brings AI subscriptions into a Persian storefront. I worked on the sign-in flow, onboarding and the way messages move in the chat interface.",
+        ? "در مایا، فروشگاه فارسی اشتراک ابزارهای هوش مصنوعی، روی تجربهٔ اولین استفاده کار کردم. مسیر ورود، راهنمای شروع و نحوهٔ نمایش پیام‌ها در صفحهٔ گفت‌وگو را طراحی و پیاده‌سازی کردم."
+        : "I worked on the first few minutes of using Maya, a Persian storefront for AI subscriptions. I built the sign-in flow, onboarding guide and message transitions in chat.",
       tags: ["Next.js", "TypeScript", "Tailwind CSS"],
       outcome: fa ? "رابط چت" : "Chat interface",
       outcomeLabel: fa ? "طراحی تعامل و حرکت پیام‌ها" : "Interaction and motion",
@@ -34,8 +34,8 @@ function projects(fa: boolean): Project[] {
       url: null,
       category: fa ? "فروشگاه محصولات چوبی" : "Woodcraft commerce",
       description: fa
-        ? "برای فروشگاه محصولات چوبی طهروون وود روی بک‌اند کار کردم. از ساخت حساب مشتری گرفته تا ذخیرهٔ سبد خرید و ثبت سفارش."
-        : "Tehroon Wood is a woodworking shop. My focus was the commerce foundation, from customer accounts and shopping carts to order management.",
+        ? "بک‌اند فروشگاه طهروون وود را توسعه دادم. بخش اصلی کارم این بود که مشتری بتواند حساب بسازد، سبد خریدش را برای بعد نگه دارد و همان سبد را به سفارش تبدیل کند."
+        : "I built the backend for Tehroon Wood’s online shop, connecting customer accounts to saved carts so shoppers could return later and place an order.",
       tags: ["Next.js", "Prisma", "PostgreSQL"],
       outcome: fa ? "زیرساخت فروشگاه" : "Store infrastructure",
       outcomeLabel: fa ? "از سبد خرید تا سفارش" : "Cart and orders",
@@ -47,7 +47,7 @@ function projects(fa: boolean): Project[] {
       title: "funtec.ir",
       url: "https://funtec.ir",
       category: fa ? "وب‌سایت شرکتی" : "Corporate platform",
-      description: fa ? "سایت فانتک رو از صفر ساختم. بعد سراغ سئوی فنی رفتم تا سایت به صفحهٔ اول نتایج گوگل برسه." : "I built Funtec’s corporate website from scratch and worked on technical SEO to bring it onto the first page of search results.",
+      description: fa ? "وب‌سایت شرکتی فانتک را از ابتدا ساختم. بعد از انتشار، روی سئوی فنی سایت کار کردم تا موتورهای جست‌وجو بتوانند صفحات آن را راحت‌تر پیدا و فهرست کنند." : "I built Funtec’s corporate website from the ground up. After launch, I worked on technical SEO to make its pages easier for search engines to crawl and index.",
       tags: ["Next.js", "PostgreSQL", "SEO"],
       outcome: fa ? "صفحهٔ اول" : "First page",
       outcomeLabel: fa ? "نتایج جست‌وجو" : "search visibility",
@@ -59,10 +59,10 @@ function projects(fa: boolean): Project[] {
       title: "alishine.ir",
       url: "https://alishine.ir",
       category: fa ? "فروشگاه اینترنتی" : "E-commerce platform",
-      description: fa ? "برای علی‌شاین فروشگاه قهوه ساختم. تمرکزم روی این بود که مشتری از همون جست‌وجوی گوگل راحت‌تر به قهوه‌ای که می‌خواد برسه." : "A storefront for an Iranian coffee brand. I made it easier to find the right coffee, from a web search to the shop.",
+      description: fa ? "فروشگاه آنلاین قهوهٔ علی‌شاین را ساختم و روی سئوی صفحات محصول کار کردم تا مشتری با جست‌وجوی نام قهوه در گوگل، مستقیم به صفحهٔ خرید همان محصول برسد." : "I built AliShine’s coffee shop and worked on product page SEO so customers searching for a specific coffee could land directly on the page where they could buy it.",
       tags: ["Next.js", "PostgreSQL", "SEO"],
-      outcome: fa ? "بیش از ۲۰۰ هزار" : "200K+",
-      outcomeLabel: fa ? "مخاطب در شبکه‌های اجتماعی" : "social audience",
+      outcome: fa ? "سئوی فروشگاه" : "Store SEO",
+      outcomeLabel: fa ? "صفحات محصول" : "Product pages",
       status: fa ? "آنلاین" : "Live website",
     },
     {
@@ -71,11 +71,11 @@ function projects(fa: boolean): Project[] {
       title: fa ? "کافه بام" : "Bam. Cafe",
       url: null,
       category: fa ? "سامانهٔ مدیریت کافه" : "Cafe management system",
-      description: fa ? "صندوق‌دار سفارش رو روی تبلت ثبت می‌کنه و همون لحظه روی نمایشگر آشپزخونه ظاهر می‌شه. مدیر کافه هم از یک پنل جدا می‌تونه کارهای روز رو دنبال کنه." : "Orders go from the counter tablet straight to the kitchen. A separate dashboard gives managers a view of the café’s daily operations.",
+      description: fa ? "برای کافه بام، صندوق و نمایشگر آشپزخانه را به هم وصل کردم. سفارش به‌محض ثبت روی تبلت در آشپزخانه نمایش داده می‌شود و مدیر کافه می‌تواند سفارش‌های روز را در پنلی جداگانه پیگیری کند." : "I connected Bam Cafe’s counter tablets to the kitchen display. Orders appear in the kitchen as soon as staff enter them, and managers can track the day’s orders in a separate dashboard.",
       tags: ["Next.js", "WebSocket", "SQLite"],
       outcome: fa ? "ثبت آنی سفارش" : "Real-time",
       outcomeLabel: fa ? "از صندوق تا آشپزخانه" : "order flow",
-      status: fa ? "در حال استفاده" : "Operating system",
+      status: fa ? "در حال استفاده" : "In use",
     },
     {
       id: "charkhonak",
@@ -83,7 +83,7 @@ function projects(fa: boolean): Project[] {
       title: fa ? "استودیو چرخونک" : "Charkhonak Studio",
       url: null,
       category: fa ? "ابزار طراحی" : "Creative tooling",
-      description: fa ? "با چرخونک می‌تونی گردونهٔ شانس خودت رو بسازی و ظاهرش رو همون‌جا تغییر بدی. طراحی و برنامه‌نویسی ویرایشگرش با من بود." : "I designed and built a visual editor where people can customize and manage interactive spin wheels.",
+      description: fa ? "ویرایشگر چرخونک را طراحی و پیاده‌سازی کردم. کاربر می‌تواند گردونهٔ شانس بسازد، ظاهرش را تغییر دهد و نتیجهٔ هر تغییر را همان‌جا ببیند." : "I designed and built Charkhonak’s visual editor. People can create a prize wheel, customize its appearance and see each change as they make it.",
       tags: ["Next.js", "PostgreSQL"],
       outcome: fa ? "از ایده تا اجرا" : "End-to-end",
       outcomeLabel: fa ? "طراحی و توسعهٔ محصول" : "product creation",

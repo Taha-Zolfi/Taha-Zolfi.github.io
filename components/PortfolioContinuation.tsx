@@ -8,24 +8,24 @@ import { gateTop } from "@/lib/scrollGate";
    --------------------------------------------------------------- */
 function content(fa: boolean) {
   const STATS = [
-    { value: 8, suffix: "+", label: fa ? "سال برنامه‌نویسی" : "Years programming", copy: fa ? "اولین برنامه‌م رو با پایتون نوشتم." : "I started with Python at age eight." },
-    { value: 4, suffix: "+", label: fa ? "پروژهٔ منتشرشده" : "Major projects shipped", copy: fa ? "از فروشگاه اینترنتی تا نرم‌افزار کافه" : "From the first sketch to production." },
-    { value: 200, suffix: fa ? " هزار+" : "K+", label: fa ? "مخاطب" : "People reached", copy: fa ? "در شبکه‌های اجتماعی علی‌شاین" : "Through products I built for clients." },
+    { value: 6, suffix: "", label: fa ? "پروژهٔ منتخب" : "Selected projects", copy: fa ? "از طراحی رابط تا توسعهٔ بک‌اند" : "From interface design to backend development" },
+    { value: 3, suffix: "", label: fa ? "فروشگاه آنلاین" : "Online stores", copy: fa ? "مایا، طهروون وود و علی‌شاین" : "Maya, Tehroon Wood and AliShine" },
+    { value: 2, suffix: "", label: fa ? "پروژهٔ سئو" : "SEO projects", copy: fa ? "فانتک و علی‌شاین" : "Funtec and AliShine" },
   ];
 
   const FOCUS = [
-    { title: fa ? "هوش مصنوعی" : "Artificial intelligence", copy: fa ? "کدوم کارهای تکراری رو می‌شه به یک دستیار سپرد؟" : "Models and agents that help people get work done." },
-    { title: fa ? "یادگیری ماشین" : "Machine learning", copy: fa ? "از جست‌وجوهای قبلی چه چیزهایی می‌شه فهمید؟" : "Finding patterns in how people use a product." },
-    { title: fa ? "رابط‌های هوشمند" : "Intelligent interfaces", copy: fa ? "کی پیشنهاد بدیم و کی بذاریم کاربر خودش انتخاب کنه؟" : "Adapting the experience to each person." },
+    { title: fa ? "طراحی تجربهٔ کاربر" : "User experience", copy: fa ? "اگر کاربر وسط خرید منصرف شود و فردا برگردد، چه چیزهایی باید در سبد خریدش باقی مانده باشد؟" : "If someone leaves halfway through checkout and comes back tomorrow, what should still be in their cart?" },
+    { title: fa ? "بررسی منطق برنامه" : "Application logic", copy: fa ? "اگر مشتری دوبار روی دکمهٔ پرداخت بزند، چطور جلوی ثبت سفارش تکراری را بگیریم؟" : "If a customer taps the payment button twice, how can we prevent a duplicate order?" },
+    { title: fa ? "آزمون نرم‌افزار" : "Testing", copy: fa ? "اگر اینترنت درست بعد از پرداخت قطع شود، برای اطمینان از ثبت سفارش چه حالت‌هایی را باید آزمایش کنیم؟" : "If the connection drops just after payment, what should we test to make sure the order still goes through?" },
   ];
 
   const JOURNEY = [
-    { year: "2015", title: fa ? "اولین خط‌های کد" : "First lines of code", copy: fa ? "هشت سالم بود که با پایتون اولین برنامه‌م رو نوشتم." : "At eight, I wrote my first program in Python." },
-    { year: "2019", title: fa ? "آشنایی با وب" : "Discovering the web", copy: fa ? "اول با HTML و CSS صفحه ساختم و بعد با جاوااسکریپت یاد گرفتم چطور با کلیک روی یه دکمه، محتوای صفحه رو عوض کنم." : "HTML, CSS and JavaScript got me building for the browser." },
-    { year: "2022", title: fa ? "توسعهٔ فول‌استک" : "Going full-stack", copy: fa ? "از ظاهر صفحه رفتم سراغ سرور و دیتابیس. حالا می‌تونستم یک برنامه رو از اول تا آخر بسازم." : "I started designing and building entire applications." },
-    { year: "2023", title: fa ? "کار برای مشتریان" : "Shipping for clients", copy: fa ? "پای پروژه‌های واقعی که وسط اومد، باید می‌فهمیدم مشتری دقیقاً کجای کارش گیر می‌کنه." : "I took projects from an idea to a product people could use." },
-    { year: "2024", title: fa ? "سئو و رشد" : "SEO and growth", copy: fa ? "بعد از ساخت سایت، سؤال بعدی این بود که چطور آدم‌ها از گوگل پیداش کنن." : "I learned how to help people find those products through search." },
-    { year: fa ? "امروز" : "Now", title: fa ? "یادگیری هوش مصنوعی" : "Exploring AI", copy: fa ? "این روزها دارم امتحان می‌کنم که چطور می‌شه از روی خریدهای قبلی، پیشنهادهای بهتری به مشتری داد." : "I’m building interfaces that learn from the people using them." },
+    { year: "2015", title: fa ? "مغازهٔ چاپ بنر پدرم" : "My dad’s banner print shop", copy: fa ? "هشت سالم بود که در مغازهٔ چاپ بنر پدرم طراحی گرافیک می‌کردم. آن روزها با حروف، رنگ و تصویر سروکار داشتم." : "At eight, I was doing graphic design in my dad’s banner print shop. My tools back then were type, color and images." },
+    { year: "2019", title: fa ? "از چاپ به وب" : "From print to the web", copy: fa ? "با HTML و CSS یاد گرفتم طرح‌هایم را به صفحهٔ وب تبدیل کنم. جاوااسکریپت امکان تازه‌ای به من داد. حالا طرح می‌توانست به کاربر واکنش نشان بدهد." : "HTML and CSS let me bring my designs to the browser. With JavaScript, I could make them respond to the person on the other side of the screen." },
+    { year: "2022", title: fa ? "پشت دکمهٔ ثبت سفارش" : "Behind the order button", copy: fa ? "قبلاً به این فکر می‌کردم که دکمهٔ ثبت سفارش کجای صفحه باشد. وقتی سراغ سرور و پایگاه داده رفتم، مسئولیت اتفاق‌های بعد از کلیک را هم به عهده گرفتم." : "I used to think about where the order button belonged. Learning to work with servers and databases made me responsible for what happened after the click, too." },
+    { year: "2023", title: fa ? "کار با مشتری" : "Working with clients", copy: fa ? "با شروع پروژه‌های سفارشی، بخشی از کارم شد شناختن روال کار هر کسب‌وکار. برای ساخت یک صندوق کافه باید بدانم بعد از ثبت سفارش، چه کسی به چه اطلاعاتی نیاز دارد." : "Client work meant learning how each business operates. To build a café checkout system, I need to know who needs which details once an order comes in." },
+    { year: "2024", title: fa ? "قبل از ورود به سایت" : "Before the first visit", copy: fa ? "کار روی سئو نگاهم را به نقطهٔ شروع یک سایت عوض کرد. برای خیلی از مشتری‌ها، اولین صفحه‌ای که می‌بینند صفحهٔ یک محصول است." : "Working on search changed how I think about a site’s front door. For many customers, the first page they see is a product page." },
+    { year: fa ? "امروز" : "Now", title: fa ? "طراحی و توسعه کنار هم" : "Design and development", copy: fa ? "هنوز موقع طراحی یک صفحه به همان سؤال دوران چاپ فکر می‌کنم. نگاه آدم اول کجا می‌افتد؟ حالا یک سؤال دیگر هم دارم. قدم بعدی برایش روشن است؟" : "I still ask the same question I did in the print shop. Where does your eye go first? On the web, I have a second question. Is it clear what to do next?" },
   ];
 
   return { STATS, FOCUS, JOURNEY };
@@ -663,7 +663,7 @@ export default function PortfolioContinuation({ fa, children }: { fa: boolean; c
     <div className="pc" ref={rootRef}>
       <section className="pc-impact" id="impact" aria-labelledby="impact-heading">
         <div className="pc-shell">
-          <h2 id="impact-heading" className="sr-only">{fa ? "تجربه و دستاوردها" : "Experience and impact"}</h2>
+          <h2 id="impact-heading" className="sr-only">{fa ? "پروژه‌های منتخب در یک نگاه" : "Selected work at a glance"}</h2>
           <ul className="pc-stats">
             {STATS.map(stat => (
               <li className="pc-stat" data-cat-perch="off" key={stat.label}>
@@ -679,8 +679,8 @@ export default function PortfolioContinuation({ fa, children }: { fa: boolean; c
       <section className="pc-evo pc-shell" id="intelligence" aria-labelledby="evo-heading">
         <div className="pc-evo__copy">
           <p className="pc-kicker">{fa ? "این روزها" : "Current focus"}</p>
-          <h2 id="evo-heading" data-cat-perch="off">{fa ? "وقتی نرم‌افزار" : "Software"}<br />{fa ? "یاد می‌گیره" : "that learns"}<span className="pc-period" /></h2>
-          <p className="pc-intro">{fa ? "فرض کن هر بار برای خرید قهوه، اول سراغ دانه‌های کم‌اسید می‌ری. اگه دفعهٔ بعد فروشگاه اون‌ها رو زودتر نشونت بده، انتخابت راحت‌تر می‌شه؟ این همون چیزیه که این روزها روش کار می‌کنم." : "I’m exploring how a web app can learn from the way people use it and adapt to what they need next."}</p>
+          <h2 id="evo-heading" data-cat-perch="off">{fa ? "هوش مصنوعی" : "How I"}<br />{fa ? "در کار من" : "use AI"}<span className="pc-period" /></h2>
+            <p className="pc-intro">{fa ? "در توسعهٔ نرم‌افزار از ابزارهای هوش مصنوعی کمک می‌گیرم. مثلاً برای بررسی یک فرایند خرید، می‌شود از همین سه سؤال شروع کرد و با کمک این ابزارها راه‌حل‌های مختلف را سنجید." : "I use AI tools in software development. When reviewing a checkout flow, for example, these are three questions I can use to explore different solutions with AI."}</p>
         </div>
         <figure className="pc-evo__field">
           <div className="pc-cortex">
@@ -711,7 +711,7 @@ export default function PortfolioContinuation({ fa, children }: { fa: boolean; c
       <section className="pc-trajectory pc-shell" id="journey" aria-labelledby="journey-heading">
         <header>
           <p className="pc-kicker">{fa ? "داستان من" : "My journey"}</p>
-          <h2 id="journey-heading" data-cat-perch="off">{fa ? "از پایتون" : "From Python"}<br />{fa ? "تا هوش مصنوعی" : "to AI"}<span className="pc-period" /></h2>
+          <h2 id="journey-heading" data-cat-perch="off">{fa ? "از چاپ بنر" : "From banners"}<br />{fa ? "تا طراحی وب" : "to the web"}<span className="pc-period" /></h2>
           <OrbitDrawing />
         </header>
         <ol className="pc-path">

@@ -81,7 +81,7 @@ export default function DigitalEntity({ fa }: { fa: boolean }) {
               {fa ? "توسعه‌دهنده فول‌استک" : "Full-stack developer"}
             </p>
             <h1 className="title" id="entity-name" data-cat-perch="off">{fa ? "طاها زلفی" : "Taha Zolfi"}<span aria-hidden="true" /></h1>
-            <p className="lede">{fa ? "برای وب برنامه می‌نویسم. از فروشگاهی که توش قهوه می‌خری تا نرم‌افزاری که سفارش قهوه‌ت رو از صندوق به باریستا می‌رسونه." : "I build fast, scalable web applications with clean code and thoughtfully designed interfaces."}</p>
+            <p className="lede">{fa ? "محصولات تحت وب طراحی می‌کنم و می‌سازم. تجربه‌ام در طراحی گرافیک هنوز روی کارم اثر می‌گذارد، به‌خصوص وقتی باید یک فرایند پیچیده را در چند قدم ساده جا بدهم." : "I design and build web applications. My background in graphic design shapes how I approach development, especially when a complex task needs to feel simple."}</p>
 
             <div className="hero__links">
               <a className="btn project-link" data-cat-perch="off" href="#projects">
@@ -98,8 +98,8 @@ export default function DigitalEntity({ fa }: { fa: boolean }) {
             </div>
             <ul className="stats">
               <li><b>{fa ? "ایران" : "Iran"}</b><span>{fa ? "متولد ۲۰۰۷" : "Born in 2007"}</span></li>
-              <li><b>{fa ? "بیش از ۸ سال" : "8+ years"}</b><span>{fa ? "برنامه‌نویسی" : "Programming"}</span></li>
-              <li><b>{fa ? "هوش مصنوعی" : "AI"}</b><span>{fa ? "این روزها" : "Exploring next"}</span></li>
+              <li><b>{fa ? "طراحی گرافیک" : "Graphic design"}</b><span>{fa ? "شروع مسیرم" : "Where I started"}</span></li>
+              <li><b>{fa ? "ابزارهای AI" : "AI tools"}</b><span>{fa ? "در توسعهٔ نرم‌افزار" : "In my workflow"}</span></li>
             </ul>
           </div>
           <Portrait />
