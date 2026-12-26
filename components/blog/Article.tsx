@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { absoluteUrl, site } from "@/lib/blog/config";
-import { studies } from "@/lib/work";
 import { formatDate } from "@/lib/blog/format";
 import { getAdjacentPosts, getPost } from "@/lib/blog/posts";
 import { CodeEnhancer } from "./CodeEnhancer";
@@ -36,7 +35,6 @@ export function articleMetadata(slug: string, fa: boolean): Metadata {
 export function Article({ slug, fa }: { slug: string; fa: boolean }) {
   const post = getPost(slug, fa);
   if (!post) notFound();
-  const related = fa && studies.find(item => item.reading[0] === slug);
   const { prev, next } = getAdjacentPosts(slug, fa);
   const home = fa ? "/" : "/en/";
   const journal = home + "blog/";
@@ -104,9 +102,6 @@ export function Article({ slug, fa }: { slug: string; fa: boolean }) {
                 </details>
               ))}
             </section>
-          )}
-          {related && (
-            <p className="prose">نمونه‌کار مرتبط · <a href={`/work/${related.slug}/`}>{related.title}</a></p>
           )}
           <ShareRow fa={fa} title={post.title} url={url} />
           <aside className="authorbox">
