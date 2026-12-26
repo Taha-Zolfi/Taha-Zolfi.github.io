@@ -1,3 +1,4 @@
+import { getAllPosts } from "@/lib/blog/posts";
 import { site } from "@/lib/blog/config";
 import { JournalLanguage } from "./JournalLanguage";
 import "./blog.css";
@@ -14,7 +15,7 @@ export function BlogShell({ children, fa = false }: { children: React.ReactNode;
           </a>
           <div className="topnav">
             <a className="topnav__link" href={home + "blog/"}>{fa ? "وبلاگ" : "Journal"}</a>
-            <JournalLanguage />
+            <JournalLanguage translations={getAllPosts(!fa).map(post => post.slug)} />
           </div>
         </nav>
       </header>

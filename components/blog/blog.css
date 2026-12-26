@@ -224,3 +224,9 @@
   .blog .brand { gap: 5px; }
   .blog .topnav__link { padding-inline: 3px; }
 }
+
+.blog .prose .journal-figure { margin: 2rem 0; }
+.blog .journal-figure a { display: block; cursor: zoom-in; }
+.blog .journal-figure img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.blog .journal-figure figcaption { margin-top: .75rem; color: var(--detail); line-height: 1.85; font-size: .94rem; }
+.blog:lang(fa) .prose :is(h2,h3) { line-height: 1.65; letter-spacing: normal; }

@@ -21,7 +21,7 @@ export function articleMetadata(slug: string, fa: boolean): Metadata {
   return {
     title, description, keywords: post.tags, category: post.category,
     authors: [{ name: fa ? "طاها زلفی" : site.name, url: site.url }],
-    alternates: { canonical: url, languages },
+    alternates: { canonical: url, languages: getPost(slug, !fa) ? languages : undefined },
     openGraph: {
       title, description, url, type: "article", siteName: site.name,
       locale: fa ? "fa_IR" : "en_US", publishedTime: post.date, modifiedTime: post.updated,
@@ -42,6 +42,7 @@ export function Article({ slug, fa }: { slug: string; fa: boolean }) {
   const person = { "@id": site.url + "/#person" };
   const name = fa ? "طاها زلفی" : site.name;
   const label = fa ? "وبلاگ" : "Journal";
+  const figures = Array.from(post.html.matchAll(/<img src="(\/journal\/[^"]+)"/g), match => absoluteUrl(match[1]));
   const article = {
     "@context": "https://schema.org", "@type": "BlogPosting", "@id": url + "#article",
     url, mainEntityOfPage: url, isPartOf: { "@id": absoluteUrl(journal) + "#blog" },
@@ -49,7 +50,7 @@ export function Article({ slug, fa }: { slug: string; fa: boolean }) {
     datePublished: post.date, dateModified: post.updated, wordCount: post.wordCount,
     timeRequired: `PT${post.readingMinutes}M`, articleSection: post.category,
     keywords: post.tags.join(", "), inLanguage: fa ? "fa" : "en",
-    author: person, publisher: person, image: absoluteUrl(post.cover.src),
+    author: person, publisher: person, image: [absoluteUrl(post.cover.src), ...figures],
   };
   const breadcrumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
