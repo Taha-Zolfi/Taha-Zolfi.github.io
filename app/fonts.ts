@@ -1,5 +1,14 @@
 import localFont from "next/font/local";
 
+import { Space_Grotesk } from "next/font/google";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+  preload: false,
+});
+
 const yekanBakh = localFont({
   src: [
     { path: "./fonts/YekanBakh-Regular.ttf", weight: "400" },
@@ -20,4 +29,4 @@ export const clashDisplay = localFont({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-export const fontVariables = [yekanBakh.variable, clashDisplay.variable].join(" ");
+export const fontVariables = [yekanBakh.variable, clashDisplay.variable, spaceGrotesk.variable].join(" ");
