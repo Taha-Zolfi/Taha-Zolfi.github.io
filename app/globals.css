@@ -108,3 +108,17 @@ html:lang(fa) .next-page .pc-stat > div {
   html:lang(fa) .next-page .stats b { font-size: clamp(.94rem, 4vw, 1.125rem); }
   html:lang(fa) .next-page .stats span { font-size: .8rem; }
 }
+
+/* Keep the opening scroll sequence on its original type stacks. */
+html:lang(en) :is(.digital-entity, .fp, .pc, .blog) {
+  --font-body: var(--font-space-grotesk), sans-serif;
+  --font-display: var(--font-body);
+  --font-hero: var(--font-body);
+  font-family: var(--font-body);
+}
+
+html:lang(en) .digital-entity #entity-name {
+  font-weight: 700;
+  letter-spacing: 0;
+  -webkit-text-stroke: .05em currentColor;
+}
